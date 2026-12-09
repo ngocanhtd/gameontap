@@ -47,7 +47,18 @@ h2{text-align:center;margin:5px 0 18px}
 .choice:hover{border-color:#a48be9;background:#faf8ff}
 .choice img{width:95px;height:85px;object-fit:contain}
 .choice .emoji{font-size:65px;line-height:1.2}
-.choice .word-meaning{font-size:25px;min-height:85px}
+.choice .choice-word{
+  font-size:25px;
+  font-weight:bold;
+  color:#34415a;
+  text-align:center;
+}
+.choice .word-meaning{
+  font-size:21px;
+  min-height:50px;
+  color:#5636a8;
+  text-align:center;
+}
 .choice.correct{border-color:#42bd7a;background:#eafff1}
 .choice.wrong{border-color:#f17b7b;background:#fff0f0}
 .choice:disabled{cursor:default;opacity:.8}
@@ -442,7 +453,10 @@ function showQuestion(){
   choices.forEach(item=>{
     const button=document.createElement('button');
     button.className='choice';
-    button.innerHTML=item.meaning ? `<span class="word-meaning">${item.meaning}</span>` : `${imageMarkup(item)}<span>${item.word}</span>`;
+    button.innerHTML=item.meaning
+  ? `<span class="choice-word">${item.word}</span>
+     <span class="word-meaning">${item.meaning}</span>`
+  : `${imageMarkup(item)}<span>${item.word}</span>`;
     button.onclick=()=>checkAnswer(item,button);
     box.appendChild(button);
   });
