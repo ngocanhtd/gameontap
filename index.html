@@ -1,541 +1,167 @@
 <!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>English Listening World</title>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Princess Beauty Salon</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#d9f4ff,#f4e5ff);color:#26334a}
-button{font-family:inherit;cursor:pointer}
-header{text-align:center;padding:20px 12px 10px}
-header h1{margin:0;color:#5636a8;font-size:clamp(25px,5vw,38px)}
-header p{margin:8px 0;color:#52627b}
-.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:10px}
-.stat{background:white;border-radius:18px;padding:10px 18px;font-weight:bold;box-shadow:0 3px 10px #0001}
-main{max-width:1100px;margin:auto;padding:12px}
-.panel{background:#ffffffdf;border-radius:24px;padding:20px;box-shadow:0 5px 20px #0001;margin-bottom:18px}
-h2{text-align:center;margin:5px 0 18px}
-.hidden{display:none!important}
-.home-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.home-card{border:3px solid #eee;border-radius:22px;background:#fff;padding:24px 16px;text-align:center;transition:.2s}
-.home-card:hover{transform:translateY(-3px);border-color:#9b80ee}
-.home-card .big-icon{font-size:55px}
-.home-card h3{margin:8px 0;font-size:21px;color:#5636a8}
-.home-card p{color:#65728a;min-height:38px}
-.main-btn,.secondary-btn,.back-btn{border:0;border-radius:14px;padding:12px 18px;font-size:16px;font-weight:bold}
-.main-btn{background:#7451d1;color:white}
-.main-btn:hover{background:#5636a8}
-.secondary-btn,.back-btn{background:#e9e2ff;color:#5636a8}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.question-info{font-weight:bold;color:#65519e}
-.word-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:16px}
-.word-card{border:3px solid #e8e5f1;border-radius:18px;background:white;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:145px;color:#34415a;font-size:18px;font-weight:bold;transition:.15s}
-.word-card:hover{border-color:#a48be9;background:#faf8ff;transform:translateY(-2px)}
-.word-card img{width:90px;height:78px;object-fit:contain}
-.word-card .emoji{font-size:58px;line-height:1.1}
-.word-meaning{font-size:25px;font-weight:bold;color:#5636a8;text-align:center;padding:12px 6px;min-height:78px;display:flex;align-items:center;justify-content:center}
-.word-card:active{transform:scale(.97)}
-.progress-bg{height:12px;background:#e8e5f1;border-radius:20px;overflow:hidden;margin:15px 0}
-.progress-bar{height:100%;width:0;background:#7bd5a6;transition:.3s}
-.listen-area{text-align:center;padding:12px 0}
-.listen-area .instruction{font-size:19px;font-weight:bold;margin:8px}
-.listen-btn{border:0;width:92px;height:92px;border-radius:50%;background:#ffbf47;font-size:42px;box-shadow:0 5px 0 #e19b25}
-.listen-btn:active{transform:translateY(3px)}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}
-.choice{min-height:160px;border:3px solid #e8e5f1;border-radius:20px;background:white;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:bold;color:#34415a}
-.choice:hover{border-color:#a48be9;background:#faf8ff}
-.choice img{width:95px;height:85px;object-fit:contain}
-.choice .emoji{font-size:65px;line-height:1.2}
-.choice .choice-word{
-  font-size:25px;
-  font-weight:bold;
-  color:#34415a;
-  text-align:center;
-}
-.choice .word-meaning{
-  font-size:21px;
-  min-height:50px;
-  color:#5636a8;
-  text-align:center;
-}
-.choice.correct{border-color:#42bd7a;background:#eafff1}
-.choice.wrong{border-color:#f17b7b;background:#fff0f0}
-.choice:disabled{cursor:default;opacity:.8}
-.feedback{min-height:34px;text-align:center;font-size:18px;font-weight:bold;margin:14px 0}
-.feedback.wrong-feedback{color:#e53935}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.sentence-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
-.sentence-card{background:#fff;border:2px solid #e8e5f1;border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:10px}
-.sentence-text{font-size:21px;font-weight:bold;text-align:center;color:#49358a;min-height:48px;display:flex;align-items:center;justify-content:center}
-.sentence-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.sentence-actions button{border:0;border-radius:12px;padding:10px 13px;font-weight:bold;background:#e9e2ff;color:#5636a8}
-.result{text-align:center;padding:25px}
-.result .big{font-size:65px}
-.result h2{color:#6546b7}
-@media(max-width:700px){.home-actions{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.home-actions{grid-template-columns:1fr;gap:9px}.home-card{padding:17px 10px}.home-card h3{font-size:18px}.word-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.word-card{min-height:130px;font-size:16px}.word-card img{width:78px;height:68px}.word-card .emoji{font-size:50px}.choices{gap:8px}.choice{min-height:135px;font-size:16px;padding:8px}.choice img{width:75px;height:70px}.choice .emoji{font-size:52px}.panel{padding:14px}}
-</style>
-</head>
-<body>
-<header>
-  <h1>🌈 English Listening World</h1>
-  <p>Listen – Choose – Learn – Get Stars!</p>
-  <div class="stats">
-    <div class="stat">⭐ Sao: <span id="totalStars">0</span></div>
-    <div class="stat">📚 Từ đã học: <span id="learnedCount">0</span>/<span id="totalWords">0</span></div>
-  </div>
-</header>
-<main>
-  <section id="homeScreen" class="panel">
-    <h2>🌍 Let's Learn English!</h2>
-    <div class="home-actions">
-      <div class="home-card">
-        <div class="big-icon">🖼️</div>
-        <h3>Học từ vựng</h3>
-        <p>Nhấn vào hình để nghe cách phát âm của từng từ.</p>
-        <button class="main-btn" onclick="openVocabulary()">📚 Xem từ vựng</button>
-      </div>
-      <div class="home-card">
-        <div class="big-icon">🎧</div>
-        <h3>Kiểm tra nghe</h3>
-        <p>Nghe và chọn hình đúng với tất cả từ đã học.</p>
-        <button class="main-btn" onclick="startTest()">🚀 Bắt đầu kiểm tra</button>
-      </div>
-      <div class="home-card">
-        <div class="big-icon">🔊</div>
-        <h3>Luyện nghe câu</h3>
-        <p>Nhấn vào nút loa để nghe các câu tiếng Anh.</p>
-        <button class="main-btn" onclick="openSentencePractice()">💬 Luyện nghe câu</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="vocabularyScreen" class="panel hidden">
-    <div class="topline">
-      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
-      <div class="question-info" id="vocabularyCount"></div>
-    </div>
-    <h2>📚 All Vocabulary</h2>
-    <p style="text-align:center;color:#758097">Nhấn vào bất kỳ hình nào để nghe từ đó.</p>
-    <div id="wordGrid" class="word-grid"></div>
-  </section>
-
-  <section id="sentenceScreen" class="panel hidden">
-    <div class="topline">
-      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
-      <div class="question-info" id="sentenceCount"></div>
-    </div>
-    <h2>🎧 Listen to Sentences</h2>
-    <p style="text-align:center;color:#758097">Nhấn nút loa để nghe câu tiếng Anh.</p>
-    <div id="sentenceList" class="sentence-list"></div>
-  </section>
-
-  <section id="gameScreen" class="panel hidden">
-    <div class="topline">
-      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
-      <div class="question-info">🎧 Listen to Words</div>
-      <div class="question-info" id="questionNumber"></div>
-    </div>
-    <div class="progress-bg"><div class="progress-bar" id="progressBar"></div></div>
-    <div class="listen-area">
-      <div class="instruction">🎧 Listen and choose the correct picture!</div>
-      <button class="listen-btn" onclick="playCurrentAudio()">🔊</button>
-      <p style="color:#758097">Bấm nút loa để nghe lại</p>
-    </div>
-    <div class="choices" id="choices"></div>
-    <div class="feedback" id="feedback"></div>
-    <div class="actions">
-      <button class="secondary-btn" onclick="playCurrentAudio()">🔁 Listen again</button>
-      <button class="main-btn hidden" id="nextBtn" onclick="nextQuestion()">Next ➜</button>
-    </div>
-  </section>
-
-  <section id="resultScreen" class="panel hidden">
-    <div class="result">
-      <div class="big">🏆</div><h2>Wonderful!</h2>
-      <p id="resultText"></p><p style="font-size:30px" id="resultStars"></p>
-      <button class="main-btn" onclick="startTest()">🔁 Kiểm tra lại</button>
-      <button class="secondary-btn" onclick="goHome()">Trang chủ</button>
-    </div>
-  </section>
-</main>
+body{margin:0;height:100vh;display:flex;flex-direction:column;font-family:"Comic Sans MS","Segoe UI",sans-serif;color:#5b2a6e;background:linear-gradient(135deg,#ffe3f1,#e9ddff 55%,#d9f1ff);overflow:hidden}
+header{display:flex;gap:10px;align-items:center;padding:8px 16px}
+h1{margin:0 auto 0 0;font:700 28px Georgia,serif;color:#b23a8a}
+button,select{font:inherit;font-size:18px;color:inherit;border:3px solid #fff;border-radius:22px;background:#fff6d8;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 #d9a8dc}
+button.on{background:#ff9fce}button:disabled{opacity:.5}
+main{flex:1;display:flex;gap:12px;padding:0 16px 12px;min-height:0}
+#stage{width:40%;display:flex;flex-direction:column;align-items:center;gap:6px}
+#stage>svg{flex:1;min-height:0;width:100%;filter:drop-shadow(0 6px 10px #b98bc955)}
+#panel{flex:1;background:#fffc;border-radius:28px;padding:14px;overflow:auto;text-align:center;animation:vao .35s}
+@keyframes vao{from{opacity:0;transform:scale(.98)}}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.it{padding:6px;font-size:14px;background:#fff;position:relative}.it svg{width:100%;height:90px}
+.it.lock svg{filter:grayscale(1);opacity:.25}.it.lock .kh{position:absolute;left:calc(50% - 18px);top:30px;width:36px;height:40px;opacity:1;filter:none}
+.bub{width:130px;height:130px;border-radius:50%;font-size:42px;background:radial-gradient(circle at 30% 30%,#fff,#bfe6ff)}
+.bub.dung{background:#fff19a;box-shadow:0 0 35px #ffd21f;opacity:1}.bub.sai{animation:lac .4s;background:#eee}
+@keyframes lac{33%{transform:translateX(-9px)}66%{transform:translateX(9px)}}
+.bar{height:18px;background:#eadcf5;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#ff7fbf}
+.fx{position:fixed;pointer-events:none;width:14px;height:14px;clip-path:polygon(50% 0,63% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,37% 36%);animation:roi 1.6s ease-in forwards;z-index:9}
+@keyframes roi{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.ruong{animation:mo 1s}@keyframes mo{20%,60%{transform:rotate(-8deg)}40%,80%{transform:rotate(8deg)}}
+</style></head><body>
+<header><h1>Princess Beauty Salon</h1><span id="nav"></span></header>
+<main><section id="stage"></section><section id="panel"></section></main>
 <script>
-// Dữ liệu từ vựng được giữ nguyên từ 7 Unit ban đầu.
-const units = [
-  {
-    id:1,
-    title:"In the school playground",
-    emoji:"🛝",
-    description:"Unit 1 – Sân chơi trường học",
+/* ===== 1. DỮ LIỆU VẦN: thêm vần vào đúng bài, "số bài":"các vần" (bài 0 = ia, ua, ưa) ===== */
+const BAI={31:"an ăn ân",32:"on ôn ơn",33:"en ên in un",34:"am ăm âm",36:"om ôm ơm",37:"em êm im um",38:"ai ay ây",39:"oi ôi ơi",41:"ui ưi",42:"ao eo",43:"au âu êu",44:"iu ưu",46:"ac ăc âc",47:"oc ôc uc ưc",48:"at ăt ât",49:"ot ôt ơt",51:"et êt it",52:"ut ưt",53:"ap ăp âp",54:"op ôp ơp",56:"ep êp ip up",57:"anh ênh inh",58:"ach êch ich",59:"ang ăng âng",61:"ong ông ung ưng",62:"iêc iên iêp",63:"iêng iêm yên",64:"iêt iêu yêu",66:"uôi uôm",67:"uôc uôt",68:"uôn uông",69:"ươi ươu",71:"ươc ươt",72:"ươm ươp",73:"ươn ương",74:"oa oe",76:"oan oăn oat oăt",77:"oai uê uy",78:"uân uât",79:"uyên uyêt",0:"ia ua ưa"};
+const VOWEL_BANK=Object.entries(BAI).flatMap(([l,s])=>s.split(" ").map(v=>({id:v,rhyme:v,lesson:+l,audio:`audio/${v}.mp3`})));
+const DE_NHAM=["an ang","at ac","ăn ăng","ân âng","on ong","ơn ương","iên iêng","uôn uông","ươn ương","iêt iêc"].map(s=>s.split(" "));
 
-    wordAudioFile:"audio/unit1.mp3",
-    sentenceAudioFile:"audio/unit1-sentences.mp3",
+/* ===== 2. DỮ LIỆU TRANG PHỤC: [loại, ô mặc, kiểu, tên, "tên màu:mã màu"] ===== */
+const DANH_MUC={hair:"Tóc",makeup:"Trang điểm",dress:"Váy",shoes:"Giày",acc:"Phụ kiện"};
+const KHO=[
+["hair","hair","long","Tóc dài","nâu:#7a4a2b,vàng:#f2c14e"],["hair","hair","short","Tóc ngắn","đen:#33222c,hồng:#f06fae"],["hair","hair","curly","Tóc xoăn","cam:#d96c2c,tím:#9b6bd3"],["hair","hair","bun","Tóc búi","nâu đỏ:#9c3d34,xanh:#5aa9e6"],["hair","hair","braid","Tóc tết","vàng:#e8b23c,đen:#2d2233"],["hair","hair","pony","Tóc đuôi ngựa","hồng:#e85a9b,bạc:#b9b6d6"],
+["dress","dress","cc","Váy công chúa","hồng:#ff85bd,xanh:#79bdf2"],["dress","dress","dahoi","Váy dạ hội","tím:#8e5bd0,đỏ:#e0466a"],["dress","dress","xoe","Váy xòe","vàng:#ffd34d,bạc hà:#63d3b4"],["dress","dress","ngan","Váy ngắn","cam:#ff9a62,hồng:#f46fb0"],["dress","dress","tang","Váy tầng","tím:#b58cf0,trắng:#f7f2ff"],
+["shoes","shoes","bupbe","Giày búp bê","hồng:#e8559a,đỏ:#d62f4c,đen:#3a2a40"],["shoes","shoes","got","Giày cao gót","tím:#8146c4,vàng:#e3a812,xanh:#3b8fd9"],["shoes","shoes","cchua","Giày công chúa","pha lê:#8fdcf5,ngọc hồng:#ff8fc8"],
+["acc","crown","crown","Vương miện","vàng:#ffc928,bạc:#b8c4e0"],["acc","bow","bow","Nơ tóc","đỏ:#ee3f68,xanh:#4fb3ee"],["acc","earring","earring","Bông tai","ngọc:#35c6b0,hồng ngọc:#e5317a"],["acc","necklace","necklace","Vòng cổ","vàng:#f0b414,tím:#8d4fd1"],["acc","bag","bag","Túi xách","hồng:#ff6fae,tím:#9a72e0"],["acc","wings","wings","Cánh tiên","cầu vồng:#a8e4ff"],["acc","wand","wand","Đũa phép","ngôi sao:#ffcf33"],
+["makeup","eye","eye","Phấn mắt","tím:#a77be8,xanh:#59c3e8,hồng:#f58ac0"],["makeup","blush","blush","Phấn má","hồng:#ff6f9f,cam đào:#ff9a6b"],["makeup","lip","lip","Son môi","đỏ:#d7263d,hồng:#ee4f95,cam:#f2703d"],["makeup","lash","cong","Mi cong","đen:#2b1b2f"],["makeup","lash","dai","Mi dài","tím:#6b2fa0"]];
+const ITEMS=KHO.flatMap(([cat,slot,style,ten,mau])=>mau.split(",").map((m,i)=>{const[tm,c]=m.split(":");return{id:`${slot}_${style}_${i}`,cat,slot,style,c,name:`${ten} ${tm}`,rare:["wings","wand","cc"].includes(style)?"Siêu hiếm":i?"Hiếm":"Thường"}}));
+const ANH={}; // thay hình: ANH["dress_cc_0"]="images/vay.png" (ảnh nền trong suốt, tỉ lệ 300x500)
 
-    words:[
-      {word:"ball",emoji:"⚽",image:"img/ball.png",start:2,end:3},
-      {word:"bike",emoji:"🚲",image:"img/bike.png",start:6,end:7},
-      {word:"book",emoji:"📘",image:"img/book.png",start:0,end:1},
-      {word:"bill",emoji:"🏫",image:"img/school.png",start:4,end:5}
-    ],
+/* ===== 7. LƯU VÀ TẢI ===== */
+const KEY="pbs_v1",MOI=()=>({owned:[],look:{},saved:null,history:[],plays:0,wrong:{},set:{mode:3,lesson:31,music:false,bg:0}});
+let S=MOI();try{const d=JSON.parse(localStorage.getItem(KEY));if(d)S={...S,...d,set:{...S.set,...d.set}}}catch(e){}
+const luu=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){thongBao("Trình duyệt không cho lưu tiến trình.")}};
 
-    sentences:[
-      {sentence:"Hi,I'm Bill",start:9,end:13},
-      {sentence:"Bye,Bill",start:15,end:17}
-    ]
-  },
-  {
-    id:2,
-    title:"In the dining room",
-    emoji:"🍽️",
-    description:"Unit 2 – Phòng ăn",
+/* ===== 6. VẼ CÔNG CHÚA THEO LỚP ===== */
+const P=(d,f,x="")=>`<path d="${d}" fill="${f}" ${x}/>`,E=(x,y,rx,ry,f,o="")=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${o}/>`,DA="#ffd9c2";
+const sao=(x,y,r,f)=>P("M"+[...Array(10)].map((_,i)=>{const a=i*Math.PI/5-Math.PI/2,k=i%2?r*.45:r;return(x+k*Math.cos(a))+" "+(y+k*Math.sin(a))}).join("L")+"Z",f);
+function tocSau(s,c){
+ if(s=="long")return P("M95 95Q60 260 92 310Q150 335 208 310Q240 260 205 95Z",c);
+ if(s=="short")return P("M93 95Q78 175 105 178L195 178Q222 175 207 95Z",c);
+ if(s=="curly")return[[95,90],[82,122],[94,154],[80,188],[100,215],[205,90],[218,122],[206,154],[220,188],[200,215]].map(([x,y])=>E(x,y,24,24,c)).join("");
+ if(s=="bun")return E(150,45,32,28,c);
+ if(s=="braid")return[0,1,2,3,4,5].map(i=>E(90,140+i*24,15,17,c,'stroke="#fff5" stroke-width="2"')+E(210,140+i*24,15,17,c,'stroke="#fff5" stroke-width="2"')).join("");
+ return P("M180 70Q265 75 235 180Q225 240 260 275Q195 265 200 180Q205 120 180 100Z",c)}
+function vay(s,c){
+ const than=P("M122 170Q150 188 178 170L171 242H129Z",c),vien='stroke="#fff" stroke-width="4"';
+ const d={cc:P("M130 236Q75 320 52 430Q150 468 248 430Q225 320 170 236Z",c,vien)+P("M150 242L122 440Q150 448 178 440Z","#fff6"),
+ dahoi:P("M130 236Q128 340 90 450Q150 466 210 450Q172 340 170 236Z",c)+sao(140,330,6,"#fff")+sao(162,390,7,"#fff"),
+ xoe:P("M130 236L68 362Q150 398 232 362L170 236Z",c,vien),ngan:P("M130 236L100 320Q150 334 200 320L170 236Z",c),
+ tang:[[300,370,86],[268,328,66],[236,285,48]].map(([y,z,w])=>P(`M135 ${y}H165L${150+w} ${z}Q150 ${z+22} ${150-w} ${z}Z`,c,vien)).join("")};
+ return d[s]+than+P("M129 232H171V244H129Z","#fff9")}
+function giay(s,c){return[133,167].map(x=>s=="got"?P(`M${x-13} 452Q${x} 444 ${x+13} 452L${x+9} 470H${x-6}Z`,c)+P(`M${x+6} 466h5v18h-5z`,c):E(x,464,15,10,c)+(s=="bupbe"?P(`M${x-11} 455h22v4h-22z`,c):sao(x,460,7,"#fff"))).join("")}
+function ve(L,bg=-1,box="0 0 300 500"){
+ const it=k=>ITEMS.find(i=>i.id==L[k]),ha=it("hair"),toc=ha?ha.c:"#8a5a3c",kieu=ha?ha.style:"short",dr=it("dress");
+ const lop=(k,f)=>{const i=it(k);return!i?"":ANH[i.id]?`<image href="${ANH[i.id]}" width="300" height="500"/>`:f(i.c,i.style)};
+ let h="";
+ if(bg>=0){const[a,b]=[["#cfe9ff","#ffe1f0"],["#4b3a8f","#d78fd0"],["#ffd59e","#ff9ec4"],["#c9f5df","#fff6c9"]][bg];
+  h+=`<linearGradient id="nen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><rect x="-100" width="500" height="500" fill="url(#nen)"/>`+
+  [-10,40,260,310].map((x,i)=>P(`M${x-22} 420V${i%3?220:270}h44v200z`,"#fff8")+P(`M${x-28} ${i%3?220:270}L${x} ${i%3?160:215}l28 ${i%3?60:55}z`,"#e58ac999")).join("")+
+  [[20,60],[270,40],[60,130],[245,120],[150,15]].map(p=>sao(...p,8,"#fff7a8")).join("")+E(150,500,260,70,"#fff6")}
+ h+=lop("wings",c=>[-1,1].map(k=>`<g transform="translate(150 200) scale(${k} 1)">`+P("M10 0Q120-120 135-30Q140 30 20 30Z",c,'opacity=".85" stroke="#fff" stroke-width="5"')+P("M15 40Q130 40 100 125Q60 140 15 55Z","#ffc4ea",'opacity=".85" stroke="#fff" stroke-width="4"')+"</g>").join(""));
+ h+=lop("hair",c=>tocSau(kieu,c))||tocSau(kieu,toc);
+ h+=P("M136 235h15L142 462h-15ZM149 235h15l9 227h-15Z",DA)+P("M140 145h20v35h-20z",DA)+P("M126 172h48l-5 68h-38z",DA);
+ h+=lop("shoes",(c,s)=>giay(s,c))||[133,167].map(x=>E(x,464,13,8,"#f4bfa8")).join("");
+ h+=dr?lop("dress",(c,s)=>vay(s,c)):vay("ngan","#b8d8f0");
+ h+=P("M126 180Q105 215 95 270M174 180Q195 215 205 270","none",`stroke="${DA}" stroke-width="13" stroke-linecap="round"`)+[126,174].map(x=>E(x,182,13,12,dr?dr.c:"#b8d8f0")).join("");
+ h+=lop("necklace",c=>P("M138 165Q150 190 162 165","none",`stroke="${c}" stroke-width="4"`)+sao(150,181,8,c));
+ h+=E(150,108,54,56,DA);
+ h+=lop("blush",c=>[115,185].map(x=>E(x,132,12,7,c,'opacity=".55"')).join(""));
+ h+=[128,172].map((x,i)=>{const k=i?1:-1;return lop("eye",c=>E(x,103,17,13,c,'opacity=".6"'))+E(x,111,11,14,"#fff")+E(x,113,8,11,"#6a3d9a")+E(x,115,4,6,"#241030")+E(x+3,108,3,3,"#fff")+P(`M${x-12} 102Q${x} 91 ${x+12} 102`,"none",'stroke="#3a2030" stroke-width="3"')+lop("lash",(c,s)=>P(`M${x+k*10} 100l${k*(s=="dai"?13:8)} ${s=="dai"?-4:-8}M${x+k*11} 105l${k*(s=="dai"?14:9)} ${s=="dai"?1:-3}`,"none",`stroke="${c}" stroke-width="3"`))}).join("");
+ h+=P("M138 140Q150 148 162 140Q150 160 138 140Z",it("lip")?it("lip").c:"#e58b8b");
+ h+=P("M94 115Q86 48 150 48Q214 48 206 115Q190 80 165 72Q135 105 94 115Z",toc);
+ h+=lop("earring",c=>[96,204].map(x=>E(x,130,4,4,c)+E(x,143,6,9,c)).join(""));
+ h+=lop("bow",c=>P("M190 72L165 56V90ZM190 72L215 56V90Z",c)+E(190,72,7,7,"#fff"));
+ h+=lop("crown",c=>P("M120 62L114 20L135 40L150 8L165 40L186 20L180 62Q150 50 120 62Z",c,'stroke="#fff" stroke-width="3"')+E(150,46,6,6,"#ff4f9a"));
+ h+=lop("bag",c=>P("M82 280q12-35 25 0","none",`stroke="${c}" stroke-width="5"`)+P("M72 278h46l6 40H66Z",c)+sao(95,298,9,"#fff"));
+ h+=lop("wand",c=>P("M198 292L245 195","none",'stroke="#b56fd0" stroke-width="6"')+sao(248,188,24,c));
+ h+=E(95,272,8,9,DA)+E(205,272,8,9,DA);
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">${h}</svg>`}
+const KHUNG={hair:"60 15 180 260",dress:"50 160 200 310",shoes:"105 435 90 60",eye:"105 80 90 60",lash:"105 80 90 60",blush:"95 80 110 80",lip:"125 125 50 45",crown:"105 0 90 75",bow:"155 45 70 55",earring:"80 115 140 45",necklace:"120 150 60 50",bag:"60 240 75 90",wings:"0 70 300 280",wand:"180 155 100 145"};
 
-    wordAudioFile:"audio/unit2.mp3",
-    sentenceAudioFile:"audio/unit2-sentences.mp3",
+/* ===== 3. ÂM THANH (chỉ dùng file MP3, không dùng giọng máy) ===== */
+let cur,lan=0,ac;
+function phat(v){const n=++lan;cur&&cur.pause();return new Promise(ok=>{cur=new Audio(encodeURI(v.audio));const xong=r=>ok(n==lan?r:null);cur.onerror=()=>xong(false);cur.play().then(()=>xong(true),()=>xong(false))})}
+function beep(ds,am=.12){ac=ac||new AudioContext();ds.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.frequency.value=f;g.gain.setValueAtTime(am,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}
+let nhac;setInterval(()=>{if(S.set.music&&!Q&&ac)beep([[523,659,784,659],[440,523,659,523]][(nhac=!nhac)?0:1],.02)},2400);
 
-    words:[
-      {word:"cake",emoji:"🎂",image:"img/cake.png",start:0,end:1},
-      {word:"car",emoji:"🚗",image:"img/car.png",start:4,end:5},
-      {word:"cat",emoji:"🐱",image:"img/cat.png",start:2,end:3},
-      {word:"cup",emoji:"🥤",image:"img/cup.png",start:6,end:7}
-    ],
+/* ===== 4. CÂU HỎI ===== */
+const tron=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const V=id=>VOWEL_BANK.find(v=>v.id==id);
+function nguon(){const{mode,lesson}=S.set;return mode==1?VOWEL_BANK.filter(v=>v.lesson==lesson):mode==2?[...new Set(DE_NHAM.flat())].map(V).filter(Boolean):VOWEL_BANK}
+function taoDe(){const p=nguon();if(S.set.mode!=1)return p.length<10?null:tron(p).slice(0,10);
+ if(p.length<2)return null;const d=[];while(d.length<10)d.push(...tron(p).filter((v,i)=>i||v!=d[d.length-1]));return d.slice(0,10)}
+function luaChon(a){
+ if(S.set.mode==1)return tron(nguon());
+ const cap=DE_NHAM.filter(c=>c.includes(a.id)).flat(),diem=v=>(S.set.mode==2&&cap.includes(v.id)?10:0)+(v.id.at(-1)==a.id.at(-1)?2:0)+(v.id[0]==a.id[0]?2:0)+(v.lesson==a.lesson?3:0)+Math.random();
+ return tron([a,...VOWEL_BANK.filter(v=>v!=a).map(v=>[diem(v),v]).sort((x,y)=>y[0]-x[0]).slice(0,3).map(x=>x[1])])}
 
-    sentences:[
-      {sentence:"I have a car.",start:8,end:11}
-    ]
-  },
-  {
-    id:3,
-    title:"At the street market",
-    emoji:"🍎",
-    description:"Unit 3 – Chợ đường phố",
+/* ===== 8. GIAO DIỆN ===== */
+const $=s=>document.querySelector(s);let man="salon",tab="hair",Q=null;
+const nut=(t,f,on)=>`<button class="${on?"on":""}" onclick="${f}">${t}</button>`;
+function thongBao(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#5b2a6e;color:#fff;padding:12px 22px;border-radius:20px;z-index:10";document.body.append(d);setTimeout(()=>d.remove(),2800)}
+function phao(n=60){for(let i=0;i<n;i++){const d=document.createElement("i");d.className="fx";d.style.cssText=`left:${20+Math.random()*60}%;top:${20+Math.random()*40}%;background:hsl(${Math.random()*360},95%,65%);--x:${Math.random()*400-200}px;--y:${Math.random()*400-100}px`;document.body.append(d);setTimeout(()=>d.remove(),1700)}}
+function congChua(){$("#stage").innerHTML=ve(S.look,S.set.bg)}
+function di(m){man=m;Q=null;lan++;cur&&cur.pause();veMan()}
+function veMan(){
+ $("#nav").innerHTML=[["salon","Làm đẹp"],["thu","Thử thách"],["tu","Tủ đồ"],["san","Sân khấu"],["ph","Người lớn"]].map(([k,t])=>nut(t,`di('${k}')`,man==k)).join(" ");
+ congChua();const p=$("#panel");p.style.animation="none";p.offsetWidth;p.style.animation="";
+ if(man=="salon"||man=="tu"){
+  const ds=ITEMS.filter(i=>i.cat==tab),kh='<svg class="kh" viewBox="0 0 36 40"><path d="M9 18V11a9 9 0 0118 0v7" fill="none" stroke="#5b2a6e" stroke-width="5"/><rect x="3" y="18" width="30" height="20" rx="5" fill="#f0b414"/></svg>';
+  p.innerHTML=`<h2>${man=="tu"?`Tủ đồ: ${S.owned.length}/${ITEMS.length} món`:"Chọn đồ làm đẹp"}</h2><div class="row">${Object.entries(DANH_MUC).map(([k,t])=>nut(t,`tab='${k}';veMan()`,tab==k)).join("")}</div>
+  <div class="grid">${ds.map(i=>{const co=S.owned.includes(i.id);return`<button class="it ${co?"":"lock"} ${S.look[i.slot]==i.id?"on":""}" onclick="mac('${i.id}')">${ve({[i.slot]:i.id},-1,KHUNG[i.slot])}${co?"":kh}<br>${i.name}<br><small>${i.rare}</small></button>`}).join("")}</div>
+  <div class="row">${nut("Tháo món đang mặc","thao()")}${nut("Về ban đầu","S.look={};luu();veMan()")}${nut("Lưu diện mạo","luuDep()")}${S.saved?nut("Mặc bộ đã lưu","S.look={...S.saved};luu();veMan()"):""}</div>`}
+ else if(man=="thu")p.innerHTML=`<h2>Phòng thử thách</h2>${tho("Nghe loa rồi chọn đúng vần. Đủ 10 câu sẽ được mở rương!")}${chonCheDo()}<div class="row">${nut("Bắt đầu","batDau()",1)}</div>`;
+ else if(man=="san")p.innerHTML=`<h2>Sân khấu công chúa</h2><div class="row">${["Lâu đài ngày","Đêm sao","Hoàng hôn","Vườn hoa"].map((t,i)=>nut(t,`S.set.bg=${i};luu();veMan()`,S.set.bg==i)).join("")}</div><div class="row">${nut("Lưu diện mạo","luuDep()")}${nut("Chụp ảnh","chup()")}</div>`,phao(30);
+ else{const sai=Object.entries(S.wrong).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  p.innerHTML=`<h2>Góc người lớn</h2>${chonCheDo()}<div class="row">${nut("Nhạc nền: "+(S.set.music?"bật":"tắt"),"S.set.music=!S.set.music;ac=ac||new AudioContext();luu();veMan()")}</div>
+  <p>Số lượt chơi: ${S.plays}. Hoàn thành: ${S.history.length}.</p><p>Vần hay sai lần đầu: ${sai.map(([v,n])=>`${v} (${n})`).join(", ")||"chưa có"}</p>
+  <p>Đã mở khóa: ${S.owned.map(id=>ITEMS.find(i=>i.id==id)?.name).join(", ")||"chưa có"}</p>
+  <p>${S.history.slice(-5).reverse().map(h=>`${h.date}: sai lần đầu ${h.wrong} câu`).join("<br>")}</p>${nut("Xóa toàn bộ tiến trình","xoa()")}`}}
+function chonCheDo(){return`<div class="row">${["Theo bài","Vần dễ nhầm","Tổng hợp"].map((t,i)=>nut(t,`S.set.mode=${i+1};luu();veMan()`,S.set.mode==i+1)).join("")}</div>${S.set.mode==1?`<select onchange="S.set.lesson=+this.value;luu();veMan()">${Object.entries(BAI).map(([l,s])=>`<option value="${l}" ${S.set.lesson==l?"selected":""}>${+l?"Bài "+l:"Vần đã học"}: ${s}</option>`).join("")}</select>`:""}`}
+const tho=t=>`<div class="row" style="align-items:center"><svg width="80" height="100" viewBox="0 0 80 100">${E(27,22,9,22,"#fff")}${E(53,22,9,22,"#fff")}${E(27,24,4,15,"#ffb3d1")}${E(53,24,4,15,"#ffb3d1")}${E(40,62,32,30,"#fff")}${E(29,57,4,6,"#412")}${E(51,57,4,6,"#412")}${E(40,69,5,4,"#f27aa8")}${P("M40 92l-18-8v16zM40 92l18-8v16z","#a77be8")}</svg><b>${t}</b></div>`;
+function mac(id){if(!S.owned.includes(id))return thongBao("Hoàn thành thử thách để mở khóa nhé!");S.look[ITEMS.find(i=>i.id==id).slot]=id;S.cuoi=id;luu();veMan()}
+function thao(){const trong=Object.keys(S.look).filter(k=>ITEMS.some(i=>i.id==S.look[k]&&i.cat==tab));if(!trong.length)return thongBao("Mục này chưa mặc món nào.");const s=ITEMS.find(i=>i.id==S.cuoi)?.slot;delete S.look[trong.includes(s)?s:trong.at(-1)];luu();veMan()}
+function luuDep(){S.saved={...S.look};luu();veMan();thongBao("Đã lưu diện mạo!")}
+function xoa(){if(confirm("Xóa hết đồ đã mở khóa và lịch sử? Không thể khôi phục.")){S=MOI();luu();veMan()}}
+function chup(){const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=900;c.height=1500;c.getContext("2d").drawImage(img,0,0,900,1500);try{const a=document.createElement("a");a.href=c.toDataURL();a.download="cong_chua.png";a.click()}catch(e){thongBao("Không lưu được ảnh khi dùng hình ngoài.")}};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ve(S.look,S.set.bg).replace("<svg ",'<svg width="900" height="1500" '))}
 
-    wordAudioFile:"audio/unit3.mp3",
-    sentenceAudioFile:"audio/unit3-sentences.mp3",
-
-    words:[
-      {word:"apple",emoji:"🍎",image:"img/apple.png",start:2,end:3},
-      {word:"bag",emoji:"🎒",image:"img/bag.png",start:6,end:7},
-      {word:"can",emoji:"🥫",image:"img/can.png",start:4,end:5},
-      {word:"hat",emoji:"👒",image:"img/hat.png",start:0,end:1}
-    ],
-
-    sentences:[
-      {sentence:"This is my bag.",start:8,end:11}
-    ]
-  },
-  {
-    id:4,
-    title:"In the bedroom",
-    emoji:"🛏️",
-    description:"Unit 4 – Phòng ngủ",
-
-    wordAudioFile:"audio/unit4.mp3",
-    sentenceAudioFile:"audio/unit4-sentences.mp3",
-
-    words:[
-      {word:"door",emoji:"🚪",image:"img/door.png",start:4,end:5},
-      {word:"duck",emoji:"🦆",image:"img/duck.png",start:0,end:1},
-      {word:"dog",emoji:"🐶",image:"img/dog.png",start:6,end:7},
-      {word:"desk",emoji:"🪑",image:"img/desk.png",start:2,end:3}
-    ],
-
-    sentences:[
-      {sentence:"This is a dog.",start:6,end:18},
-      {sentence:"This is a desk.",start:12,end:15}
-    ]
-  },
-  {
-    id:5,
-    title:"At the fish and chip shop",
-    emoji:"🍟",
-    description:"Unit 5 – Cửa hàng cá và khoai tây chiên",
-
-    wordAudioFile:"audio/unit5.mp3",
-    sentenceAudioFile:"audio/unit5.2.mp3",
-
-    words:[
-      {word:"fish",emoji:"🐟",image:"img/fish.png",start:0,end:1},
-      {word:"chips",emoji:"🍟",image:"img/chips.png",start:2,end:3},
-      {word:"milk",emoji:"🥛",image:"img/milk.png",start:6,end:7},
-      {word:"chicken",emoji:"🍗",image:"img/chicken.png",start:4,end:5}
-    ],
-
-    sentences:[
-      {sentence:"This is fish.",start:7,end:10},
-      {sentence:"This is chicken.",start:13,end:16},
-{sentence:"I like milk.",start:19,end:22}
-    ]
-  },
-  {
-    id:6,
-    title:"In the classroom",
-    emoji:"📚",
-    description:"Unit 6 – Lớp học",
-
-    wordAudioFile:"audio/unit6.mp3",
-    sentenceAudioFile:"audio/unit6.2.mp3",
-
-    words:[
-      {word:"red",emoji:"🟥",image:"img/red.png",start:0,end:1},
-      {word:"pencil",emoji:"✏️",image:"img/pencil.png",start:2,end:3},
-      {word:"bell",emoji:"🔔",image:"img/bell.png",start:6,end:7},
-      {word:"pen",emoji:"🖊️",image:"img/pen.png",start:4,end:5}
-    ],
-
-    sentences:[
-      {sentence:"I have a red bell.",start:7,end:11},
-  {sentence:"I have a red pencil.",start:13,end:17},
-      {sentence:"It's a red pen.",start:24,end:27}
-    ]
-  },
-  {
-    id:7,
-    title:"In the garden",
-    emoji:"🌳",
-    description:"Unit 7 – Trong khu vườn",
-
-    wordAudioFile:"audio/unit7.mp3",
-    sentenceAudioFile:"audio/unit7.2.mp3",
-
-    words:[
-      {word:"garden",emoji:"🌷",image:"img/garden.png",start:6,end:7},
-      {word:"gate",emoji:"🚪",image:"img/gate.png",start:4,end:5},
-      {word:"girl",emoji:"👧",image:"img/girl.png",start:2,end:3},
-      {word:"goat",emoji:"🐐",image:"img/goat.png",start:0,end:1}
-    ],
-
-    sentences:[
-      {sentence:"There's a gate.",start:7,end:9},
-{sentence:"There's a garden.",start:21,end:23},
-      {sentence:"There's a goat.",start:12,end:17}
-    ]
-  },
-  {
-    id:8,
-    title:"This, There, Have and Is",
-    emoji:"👉",
-    description:"Nghĩa tiếng Việt của các từ",
-    wordAudioFile:"audio/this-there-have-is.mp3", // Bạn đổi thành tên file audio đọc chung nếu khác.
-    sentenceAudioFile:"",
-    words:[
-      {word:"this",meaning: "Đây",start:0,end:1},
-{word:"there",meaning: "Có gì đó",start:2,end:3},
-{word:"have",meaning: "Có",start:4,end:5},
-      {word:"is",meaning: "Là",start:6,end:7},
-  {word:"my",meaning: "Của tôi",start:8,end:9}
-    ],
-    sentences:[]
-  }
-];
-
-
-/* =====================================================
-   PHẦN 2: CÂU GÂY NHIỄU CHO PHẦN NGHE CÂU
-   Chỉ dùng làm lựa chọn sai, không có audio.
-===================================================== */
-
-// Gộp tất cả từ của 8 nhóm từ thành một danh sách chung.
-const allWords = units.flatMap(unit => unit.words.map(item => ({
-  ...item,
-  unitId: unit.id,
-  audioFile: unit.wordAudioFile
-})));
-
-// Gom tất cả câu từ các nhóm; mỗi câu dùng file audio câu riêng của nhóm.
-const allSentences = units.flatMap(unit => (unit.sentences || []).map(item => ({
-  ...item,
-  unitId: unit.id,
-  audioFile: unit.sentenceAudioFile
-})));
-
-let questions = [];
-let questionIndex = 0;
-let currentQuestion = null;
-let correctCount = 0;
-let answered = false;
-let firstAttempt = true;
-let earnedStars = 0;
-const audio = new Audio();
-let audioStopTime = null;
-let playRequestId = 0;
-
-function getSavedData(){
-  try{
-    return JSON.parse(localStorage.getItem('englishListeningWorldAll')) || {stars:0,learned:[]};
-  }catch(e){return {stars:0,learned:[]};}
-}
-function saveData(data){localStorage.setItem('englishListeningWorldAll',JSON.stringify(data));}
-function updateStats(){
-  const data=getSavedData();
-  document.getElementById('totalStars').textContent=data.stars;
-  document.getElementById('learnedCount').textContent=data.learned.length;
-  document.getElementById('totalWords').textContent=allWords.length;
-}
-function shuffle(array){
-  const result=[...array];
-  for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
-  return result;
-}
-function imageMarkup(item){
-  const image=item.image ? `<img src="${item.image}" alt="${item.word}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">` : '';
-  return `${image}<span class="emoji" ${item.image?'style="display:none"':''}>${item.emoji||'🖼️'}</span>`;
-}
-function showOnly(screenId){
-  ['homeScreen','vocabularyScreen','sentenceScreen','gameScreen','resultScreen'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==screenId));
-}
-function openVocabulary(){
-  stopAudio();
-  const grid=document.getElementById('wordGrid');
-  grid.innerHTML='';
-  document.getElementById('vocabularyCount').textContent=allWords.length+' từ';
-  allWords.forEach(item=>{
-    const button=document.createElement('button');
-    button.className='word-card';
-    button.innerHTML=item.meaning ? `<span class="word-meaning">${item.meaning}</span><span>${item.word}</span>` : `${imageMarkup(item)}<span>${item.word}</span>`;
-    button.onclick=()=>playWord(item);
-    grid.appendChild(button);
-  });
-  showOnly('vocabularyScreen');
-}
-function openSentencePractice(){
-  stopAudio();
-  const list=document.getElementById('sentenceList');
-  list.innerHTML='';
-  document.getElementById('sentenceCount').textContent=allSentences.length+' câu';
-  allSentences.forEach(item=>{
-    const card=document.createElement('div');
-    card.className='sentence-card';
-    const sentence=document.createElement('div');
-    sentence.className='sentence-text';
-    sentence.textContent=item.sentence;
-    const actions=document.createElement('div');
-    actions.className='sentence-actions';
-    const listen=document.createElement('button');
-    listen.textContent='🔊 Nghe câu';
-    listen.onclick=()=>playAudioSegment(item.audioFile,item.start,item.end,item.sentence);
-    actions.append(listen);
-    card.append(sentence,actions);
-    list.appendChild(card);
-  });
-  showOnly('sentenceScreen');
-}
-
-function startTest(){
-  if(!allWords.length){alert('Chưa có từ vựng.');return;}
-  stopAudio();
-  questions=shuffle(allWords);
-  questionIndex=0;correctCount=0;earnedStars=0;currentQuestion=null;answered=false;
-  showOnly('gameScreen');
-  showQuestion();
-}
-function showQuestion(){
-  answered=false;
-  firstAttempt=true;
-  currentQuestion=questions[questionIndex];
-  document.getElementById('questionNumber').textContent=`${questionIndex+1}/${questions.length}`;
-  document.getElementById('progressBar').style.width=`${(questionIndex/questions.length)*100}%`;
-  document.getElementById('feedback').textContent='';
-  document.getElementById('feedback').className='feedback';
-  document.getElementById('nextBtn').classList.add('hidden');
-  // Khi kiểm tra dog hoặc duck, luôn hiển thị cả hai hình cùng lúc.
-  let choices;
-  if(currentQuestion.word==='dog' || currentQuestion.word==='duck'){
-    const dog=allWords.find(item=>item.word==='dog');
-    const duck=allWords.find(item=>item.word==='duck');
-    const others=shuffle(allWords.filter(item=>item!==dog && item!==duck)).slice(0,2);
-    choices=shuffle([dog,duck,...others]);
-  }else{
-    const others=shuffle(allWords.filter(item=>item!==currentQuestion)).slice(0,3);
-    choices=shuffle([currentQuestion,...others]);
-  }
-  const box=document.getElementById('choices');box.innerHTML='';
-  choices.forEach(item=>{
-    const button=document.createElement('button');
-    button.className='choice';
-    button.innerHTML=item.meaning
-  ? `<span class="choice-word">${item.word}</span>
-     <span class="word-meaning">${item.meaning}</span>`
-  : `${imageMarkup(item)}<span>${item.word}</span>`;
-    button.onclick=()=>checkAnswer(item,button);
-    box.appendChild(button);
-  });
-  setTimeout(()=>{if(!answered)playCurrentAudio();},350);
-}
-function stopAudio(){
-  playRequestId++;audio.pause();audioStopTime=null;
-}
-function playWord(item){
-  currentQuestion=item;
-  playCurrentAudio();
-}
-function playCurrentAudio(){
-  if(!currentQuestion)return;
-  playAudioSegment(currentQuestion.audioFile,currentQuestion.start,currentQuestion.end,currentQuestion.word);
-}
-function playAudioSegment(file,start,end,label='audio'){
-  if(!file){alert('Bạn chưa khai báo file audio cho: '+label);return;}
-  if(start===null||end===null||end===undefined||end<=start){
-    alert('Bạn chưa chỉnh thời gian audio cho: '+label+'\n\nHãy điền start và end trong dữ liệu.');
-    return;
-  }
-  stopAudio();
-  const requestId=playRequestId;
-  audioStopTime=end;
-  const targetUrl=new URL(file,location.href).href;
-  function playSegment(){
-    if(requestId!==playRequestId)return;
-    audio.currentTime=start;
-    audio.play().catch(()=>{if(requestId===playRequestId)alert('Không phát được audio. Hãy kiểm tra đường dẫn file.');});
-  }
-  if(audio.src!==targetUrl){audio.src=file;audio.load();}
-  if(audio.readyState>=1)playSegment();
-  else audio.addEventListener('loadedmetadata',playSegment,{once:true});
-}
-audio.addEventListener('timeupdate',()=>{
-  if(audioStopTime!==null&&audio.currentTime>=audioStopTime){audio.pause();audioStopTime=null;}
-});
-function checkAnswer(item,button){
-  if(answered)return;
-  if(item===currentQuestion){
-    answered=true;
-    button.classList.add('correct');
-    if(firstAttempt){
-      correctCount++;
-      earnedStars++;
-      document.getElementById('feedback').textContent='🎉 Excellent! Đúng ngay lần đầu! ⭐';
-    }else{
-      document.getElementById('feedback').textContent='👍 Đã chọn đúng, nhưng chưa được tính điểm vì lần đầu trả lời sai.';
-    }
-    document.getElementById('nextBtn').classList.remove('hidden');
-    stopAudio();
-  }else{
-    firstAttempt=false;
-    button.classList.add('wrong');button.disabled=true;
-    const feedback=document.getElementById('feedback');
-    feedback.className='feedback wrong-feedback';
-    feedback.textContent='❌ Chưa đúng! Hãy nghe lại và thử lần nữa.';
-  }
-}
-function nextQuestion(){
-  if(!answered)return;
-  questionIndex++;
-  if(questionIndex<questions.length)showQuestion();
-  else finishTest();
-}
-function finishTest(){
-  stopAudio();
-  const data=getSavedData();data.stars+=earnedStars;
-  data.learned=allWords.map(item=>item.word);
-  saveData(data);
-  showOnly('resultScreen');
-  document.getElementById('resultText').textContent=`Bạn đã trả lời đúng ${correctCount}/${questions.length} từ!`;
-  document.getElementById('resultStars').textContent='⭐'.repeat(Math.min(earnedStars,10))+(earnedStars>10?` +${earnedStars-10}`:'');
-  document.getElementById('progressBar').style.width='100%';
-  updateStats();
-}
-function goHome(){stopAudio();showOnly('homeScreen');updateStats();}
-updateStats();
-</script>
-</body>
-</html>
+/* ===== LƯỢT CHƠI ===== */
+function batDau(){const de=taoDe();if(!de)return thongBao("Chưa đủ vần cho chế độ này.");S.plays++;luu();Q={de,i:0};cauMoi()}
+function cauMoi(){const a=Q.de[Q.i];Q.chon=luaChon(a);Q.sai=false;Q.nghe=false;Q.khoa=false;
+ Q.wrongs=Q.wrongs||0;
+ $("#panel").innerHTML=`<div class="bar"><i style="width:${Q.i*10}%"></i></div><p>Câu ${Q.i+1}/10. Số câu đúng: ${Q.i}</p>${tho("Bé nghe thấy vần nào?")}
+ <button class="on" style="width:120px;height:120px;border-radius:50%" onclick="nghe()" aria-label="Nghe lại"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="#fff"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14" fill="none" stroke="#fff" stroke-width="2"/></svg></button>
+ <div id="loi"></div><div class="row">${Q.chon.map((v,k)=>`<button class="bub" disabled onclick="traLoi(${k},this)">${v.rhyme}</button>`).join("")}</div>${nut("Dừng lại","di('thu')")}`;
+ nghe()}
+async function nghe(){const q=Q;if(!q||q.khoa)return;const a=q.de[q.i],r=await phat(a);if(q!=Q||r===null||q.de[q.i]!=a)return;
+ if(r){q.nghe=true;$("#loi").innerHTML="";document.querySelectorAll(".bub:not(.sai)").forEach(b=>b.disabled=false)}
+ else $("#loi").innerHTML=`<p><b>Người lớn ơi:</b> chưa phát được file <code>${a.audio}</code>. Hãy chép file vào thư mục audio rồi bấm loa lại.</p>${nut("Đổi sang vần khác","doiVan()")}`}
+function doiVan(){const q=Q;q.hong=q.hong||new Set;q.hong.add(q.de[q.i].id);const con=tron(nguon()).filter(v=>!q.hong.has(v.id)&&(S.set.mode==1||!q.de.includes(v)));if(!con.length)return thongBao("Không còn vần nào có thể thay. Hãy bổ sung file âm thanh.");q.de[q.i]=con[0];cauMoi()}
+function traLoi(k,b){const q=Q;if(!q.nghe||q.khoa)return;const a=q.de[q.i];
+ if(q.chon[k]!=a){if(!q.sai){q.sai=true;q.wrongs++;S.wrong[a.id]=(S.wrong[a.id]||0)+1;luu()}b.classList.add("sai");b.disabled=true;beep([330,262]);thongBao("Gần đúng rồi, bé nghe lại nhé!");setTimeout(()=>q==Q&&nghe(),700);return}
+ q.khoa=true;lan++;cur.pause();b.classList.add("dung");beep([523,659,784,1047]);phao(18);
+ setTimeout(()=>{if(q!=Q)return;++q.i<10?cauMoi():thuong()},1300)}
+/* ===== 5. MỞ KHÓA: chỉ chạy khi trả lời đủ 10 câu ===== */
+function thuong(){const q=Q;Q=null;const con=ITEMS.filter(i=>!S.owned.includes(i.id)),it=tron(con)[0];
+ if(it)S.owned.push(it.id);S.history.push({date:new Date().toLocaleString("vi-VN"),mode:S.set.mode,wrong:q.wrongs,item:it?.id});luu();phao(150);beep([523,659,784,1047,784,1047]);
+ $("#panel").innerHTML=`<h2>Chúc mừng bé! Đúng 10/10 câu</h2><svg class="ruong" width="130" height="100" viewBox="0 0 130 100">${P("M10 45Q10 5 65 5T120 45Z","#c2559a")}${P("M10 50h110v45H10z","#e879b9")}${P("M55 40h20v30H55z","#ffd23f")}</svg>`+
+ (it?`<div style="height:220px">${ve({[it.slot]:it.id},-1,KHUNG[it.slot]).replace("<svg ",'<svg height="220" ')}</div><h3>${it.name} (${it.rare})</h3><div class="row">${nut("Mặc ngay",`mac('${it.id}');man='salon';tab='${it.cat}';veMan()`,1)}${nut("Vào tủ đồ",`tab='${it.cat}';di('tu')`)}</div>`:`<h3>Bé đã sưu tập đủ tất cả món đồ!</h3>${nut("Vào tủ đồ","di('tu')")}`)}
+veMan();
+</script></body></html>
