@@ -8,8 +8,6 @@ h1{margin:0 auto 0 0;font:700 28px Georgia,serif;color:#b23a8a}
 button,select{font:inherit;font-size:18px;color:inherit;border:3px solid #fff;border-radius:22px;background:#fff6d8;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 #d9a8dc}
 button.on{background:#ff9fce}button:disabled{opacity:.5}
 main{flex:1;display:flex;gap:12px;padding:0 16px 12px;min-height:0}
-#stage{width:40%;display:flex;flex-direction:column;align-items:center;gap:6px}
-#stage>svg{flex:1;min-height:0;width:100%;filter:drop-shadow(0 6px 10px #b98bc955)}
 #panel{flex:1;background:#fffc;border-radius:28px;padding:14px;overflow:auto;text-align:center;animation:vao .35s}
 @keyframes vao{from{opacity:0;transform:scale(.98)}}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
@@ -38,17 +36,19 @@ main{flex:1;display:flex;gap:12px;padding:0 16px 12px;min-height:0}
 .fd-color{width:100%;aspect-ratio:1;border:3px solid #fff;border-radius:50%;padding:0;box-shadow:0 1px 4px #9a6b8955}
 .fd-color.on{outline:3px solid #bd5b98}
 .fd-preview{display:flex;align-items:center;justify-content:center;min-height:180px;background:linear-gradient(#fff7fb,#f6efff);border-radius:14px;overflow:hidden}
-.fd-preview svg{height:190px;width:auto;max-width:100%}
-.fd-preview svg.hand{height:320px!important;touch-action:none}
+.fd-preview svg{height:190px;width:auto;max-width:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fd-preview{touch-action:none;overscroll-behavior:contain}
+.fd-preview svg.hand{height:320px!important}
 .fd-note{font-size:12px;color:#92748a;line-height:1.45}
 .fd-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:12px}
 .fd-actions button{font-size:14px}
 .fd-collection{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin-top:10px}
+.reward-preview{height:280px;max-width:220px;margin:8px auto;background:linear-gradient(#fff7fb,#f6efff);border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}.reward-preview svg{height:260px;max-width:100%}
 .fd-card{background:#fff;border:2px solid #f4d5e6;border-radius:14px;padding:7px;text-align:center}
 .fd-card svg{height:105px;max-width:100%}
 .fd-card b{display:block;font-size:12px}
 .fd-card button{font-size:12px;padding:5px 8px;margin:3px 1px}
-@media(max-width:700px){body{height:auto;min-height:100vh;overflow:auto}main{flex-direction:column}#stage{width:100%;height:42vh;min-height:260px}#panel{min-height:50vh}.fd-layout{grid-template-columns:1fr}.fd-preview svg{height:170px}}
+@media(max-width:700px){body{height:auto;min-height:100vh;overflow:auto}#panel{min-height:80vh}.fd-layout{grid-template-columns:1fr}.fd-preview svg{height:170px}}
 
 /* ===== ĐIỆN THOẠI DỌC: gọn trong một màn hình ===== */
 .fd-tabs{display:none}
@@ -59,8 +59,7 @@ header{padding:4px 8px;height:44px;flex:none}h1{font-size:18px}
 #nav button{flex:1;min-width:0;font-size:12px;padding:2px;border-radius:14px;line-height:1.15}
 #nav button:last-child{position:fixed;top:4px;right:6px;width:36px;height:36px;font-size:0}#nav button:last-child::before{content:"⚙️";font-size:18px}
 main{flex-direction:column;gap:4px;padding:0 6px 60px;min-height:0}
-#stage{width:100%!important;height:auto!important;min-height:0!important;flex:1 1 55%}
-#panel{flex:1 1 45%;min-height:0!important;padding:6px;border-radius:18px}
+#panel{flex:1;min-height:0!important;padding:6px;border-radius:18px}
 #panel h2{display:none}
 .row:has(.bub){flex-wrap:wrap!important}
 button,select{font-size:14px;padding:6px 10px}
@@ -72,15 +71,12 @@ button,select{font-size:14px;padding:6px 10px}
 .fd-tabs{display:flex;gap:4px;margin-bottom:6px}.fd-tabs button{flex:1;padding:5px 2px}
 #panel.fd [data-t]:not(.hien){display:none!important}
 .fd-colors{grid-template-columns:repeat(6,34px);justify-content:center}
-#stage>.fd-preview{flex:1;min-height:0;width:100%}
-#stage.tk>:not(.fd-preview){display:none!important}
-#stage .fd-preview svg{height:100%!important;width:100%!important}
-body.thi #stage,body.thi #nav{display:none}body.thi main{padding-bottom:6px}
+body.thi #nav{display:none}body.thi main{padding-bottom:6px}
 .bub{width:88px;height:88px;font-size:28px}
 }
 </style></head><body>
 <header><h1>Princess Beauty Salon</h1><span id="nav"></span></header>
-<main><section id="stage"></section><section id="panel"></section></main>
+<main><section id="panel"></section></main>
 <script>
 /* ===== 1. DỮ LIỆU VẦN: thêm vần vào đúng bài, "số bài":"các vần" (bài 0 = ia, ua, ưa) ===== */
 const BAI={31:"an ăn ân",32:"on ôn ơn",33:"en ên in un",34:"am ăm âm",36:"om ôm ơm",37:"em êm im um",38:"ai ay ây",39:"oi ôi ơi",41:"ui ưi",42:"ao eo",43:"au âu êu",44:"iu ưu",46:"ac ăc âc",47:"oc ôc uc ưc",48:"at ăt ât",49:"ot ôt ơt",51:"et êt it",52:"ut ưt",53:"ap ăp âp",54:"op ôp ơp",56:"ep êp ip up",57:"anh ênh inh",58:"ach êch ich",59:"ang ăng âng",61:"ong ông ung ưng",62:"iêc iên iêp",63:"iêng iêm yên",64:"iêt iêu yêu",66:"uôi uôm",67:"uôc uôt",68:"uôn uông",69:"ươi ươu",71:"ươc ươt",72:"ươm ươp",73:"ươn ương",74:"oa oe",76:"oan oăn oat oăt",77:"oai uê uy",78:"uân uât",79:"uyên uyêt",0:"ia ua ưa"};
@@ -209,14 +205,10 @@ const $=s=>document.querySelector(s);let man="salon",tab="hair",sub="",Q=null;
 const nut=(t,f,on)=>`<button class="${on?"on":""}" onclick="${f}">${t}</button>`;
 function thongBao(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#5b2a6e;color:#fff;padding:12px 22px;border-radius:20px;z-index:10";document.body.append(d);setTimeout(()=>d.remove(),2800)}
 function phao(n=60){for(let i=0;i<n;i++){const d=document.createElement("i");d.className="fx";d.style.cssText=`left:${20+Math.random()*60}%;top:${20+Math.random()*40}%;background:hsl(${Math.random()*360},95%,65%);--x:${Math.random()*400-200}px;--y:${Math.random()*400-100}px`;document.body.append(d);setTimeout(()=>d.remove(),1700)}}
-function congChua(){
-  const look={...S.look};
-  if(S.customWear){delete look.dress;delete look.top;delete look.bottom;}
-  $("#stage").innerHTML=ve(look,S.set.bg,"0 0 300 500",S.customWear||null);
-}
+function congChua(){} // Đã bỏ khu vực sân khấu; mẫu được hiển thị trong khung xem trước khi cần.
 function di(m){man=m;Q=null;lan++;cur&&cur.pause();veMan()}
 function veMan(){
- $("#nav").innerHTML=[["salon","Làm đẹp"],["fd","Thiết kế"],["thu","Thử thách"],["tu","Tủ đồ"],["san","Sân khấu"],["ph","Người lớn"]].map(([k,t])=>nut(t,`di('${k}')`,man==k)).join(" ");
+ $("#nav").innerHTML=[["salon","Làm đẹp"],["fd","Thiết kế"],["thu","Thử thách"],["tu","Tủ đồ"],["ph","Người lớn"]].map(([k,t])=>nut(t,`di('${k}')`,man==k)).join(" ");
  congChua();const p=$("#panel");p.style.animation="none";p.offsetWidth;p.style.animation="";
  if(man!="fd")p.classList.remove("fd");
  if(man=="salon"||man=="tu"){
@@ -225,10 +217,8 @@ function veMan(){
   ${(tab=="shoes"&&GIAY.every(m=>THIEU.has(m.src)))?"<p>Chưa tìm thấy ảnh images/giay/giay_01.png … giay_05.png</p>":""}${tab=="shoes"||ds.length||(tab=="deco"&&pk.length)||(tab=="hair"&&(!tu||pk.some(m=>m.toc)))||(tab=="shoes"&&(!tu||pk.some(m=>m.giay)))?"":"<p>Chưa có món nào trong mục này.</p>"}<div class="grid">${tab=="hair"?TOC.filter(m=>!tu||moRoi(m.id)).map(theToc).join(""):""}${tab=="shoes"?GIAY.filter(m=>!THIEU.has(m.src)&&(!tu||moRoi(m.id))).map(theToc).join(""):""}${tab=="deco"?pk.filter(m=>!m.toc&&!m.giay).map(m=>theMon(m,`themPNG('${m.id}')`,"Chạm để trang trí")).join(""):""}${ds.map(i=>{const co=S.owned.includes(i.id);return`<button class="it ${co?"":"lock"} ${S.look[i.slot]==i.id?"on":""}" onclick="mac('${i.id}')">${ve({[i.slot]:i.id},-1,KHUNG[i.slot])}${co?"":kh}<br>${i.name}<br><small>${i.rare}</small></button>`}).join("")}</div>
   <div class="row">${nut("Tháo món đang mặc","thao()")}${nut("Về ban đầu","S.look={};luu();veMan()")}${nut("Lưu diện mạo","luuDep()")}${S.saved?nut("Mặc bộ đã lưu","S.look={...S.saved};S.customWear=S.savedCustom||null;luu();veMan()"):""}</div>`}
  else if(man=="fd")renderFashionDesigner();
- else if(man=="kho")khoMan();
  else if(man=="thu"&&S.cho)chonThuong();
  else if(man=="thu")p.innerHTML=`<h2>Phòng thử thách</h2>${tho("Nghe loa rồi chọn đúng vần. Đủ 10 câu sẽ được mở rương!")}${chonCheDo()}<div class="row">${nut("Bắt đầu","batDau()",1)}</div>`;
- else if(man=="san")p.innerHTML=`<h2>Sân khấu công chúa</h2><div class="row">${["Lâu đài ngày","Đêm sao","Hoàng hôn","Vườn hoa"].map((t,i)=>nut(t,`S.set.bg=${i};luu();veMan()`,S.set.bg==i)).join("")}</div><div class="row">${nut("Lưu diện mạo","luuDep()")}${nut("Chụp ảnh","chup()")}</div>`,phao(30);
  else{const sai=Object.entries(S.wrong).sort((a,b)=>b[1]-a[1]).slice(0,12);
   p.innerHTML=`<h2>Góc người lớn</h2>${chonCheDo()}<div class="row">${nut("Nhạc nền: "+(S.set.music?"bật":"tắt"),"S.set.music=!S.set.music;ac=ac||new AudioContext();luu();veMan()")}</div>
   <p>Số lượt chơi: ${S.plays}. Hoàn thành: ${S.history.length}.</p><p>Vần hay sai lần đầu: ${sai.map(([v,n])=>`${v} (${n})`).join(", ")||"chưa có"}</p>
@@ -248,7 +238,7 @@ function cauMoi(){const a=Q.de[Q.i];const md=S.set.mode;if(Q.deco)S.set.mode=3;Q
  Q.wrongs=Q.wrongs||0;
  $("#panel").innerHTML=`<div class="bar"><i style="width:${Q.i*10}%"></i></div><p>Câu ${Q.i+1}/10. Số câu đúng: ${Q.i}</p>${tho("Bé nghe thấy vần nào?")}
  <button class="on" style="width:120px;height:120px;border-radius:50%" onclick="nghe()" aria-label="Nghe lại"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="#fff"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14" fill="none" stroke="#fff" stroke-width="2"/></svg></button>
- <div id="loi"></div><div class="row">${Q.chon.map((v,k)=>`<button class="bub" disabled onclick="traLoi(${k},this)">${v.rhyme}</button>`).join("")}</div>${nut("Dừng lại",Q.deco?(laToc(Q.deco)||laGiay(Q.deco)?"di('salon')":Q.deco.startsWith("svg_")?"di('fd')":"di('kho')"):"di('thu')")}`;
+ <div id="loi"></div><div class="row">${Q.chon.map((v,k)=>`<button class="bub" disabled onclick="traLoi(${k},this)">${v.rhyme}</button>`).join("")}</div>${nut("Dừng lại",Q.deco?(laToc(Q.deco)||laGiay(Q.deco)?"di('salon')":Q.deco.startsWith("svg_")?"di('fd')":"tab='deco';di('tu')"):"di('thu')")}`;
  nghe()}
 async function nghe(){const q=Q;if(!q||q.khoa)return;const a=q.de[q.i],r=await phat(a);if(q!=Q||r===null||q.de[q.i]!=a)return;
  if(r){q.nghe=true;$("#loi").innerHTML="";document.querySelectorAll(".bub:not(.sai)").forEach(b=>b.disabled=false)}
@@ -266,9 +256,10 @@ function thuong(){const q=Q;Q=null;S.history.push({date:new Date().toLocaleStrin
  S.cho=1;luu();tc=null;sel=null;chonThuong()}
 /* Bé tự chọn 1 món trong các món chưa có. Trạng thái S.cho được lưu nên tải lại trang vẫn còn quà để chọn */
 function chonThuong(){const con=ITEMS.filter(i=>i.cat!="shoes"&&coAnh(i)&&!S.owned.includes(i.id)),cats=Object.keys(DANH_MUC).filter(k=>con.some(i=>i.cat==k));if(!cats.includes(tc))tc=cats[0];
- $("#panel").innerHTML=`<h2>Chúc mừng bé! Đúng 10/10 câu</h2>${RUONG}<h3>Bé chọn 1 món quà nhé!</h3><div class="row">${cats.map(k=>nut(DANH_MUC[k],`tc='${k}';chonThuong()`,tc==k)).join("")}</div>
- <div class="grid">${con.filter(i=>i.cat==tc).map(i=>`<button class="it ${sel==i.id?"on":""}" onclick="sel='${i.id}';chonThuong()">${ve({[i.slot]:i.id},-1,KHUNG[i.slot])}<br>${i.name}<br><small>${i.rare}</small></button>`).join("")}</div>
- <div class="row">${sel?nut("Nhận món này","nhan()",1):""}</div>`}
+ $("#panel").innerHTML=`<h2>Chúc mừng bé! Đúng 10/10 câu</h2>${RUONG}<h3>Bé chọn 1 món quà nhé!</h3><div class="row">${cats.map(k=>nut(DANH_MUC[k],`tc='${k}';sel=null;chonThuong()`,tc==k)).join("")}</div>
+ <div class="grid">${con.filter(i=>i.cat==tc).map(i=>`<button class="it ${sel==i.id?"on":""}" onclick="chonXemThuong('${i.id}')">${ve({[i.slot]:i.id},-1,KHUNG[i.slot])}<br>${i.name}<br><small>${i.rare}</small></button>`).join("")}</div>
+ ${sel?(()=>{const it=ITEMS.find(i=>i.id==sel),look={...S.look};if(["dress","top","bottom"].includes(it.slot)){delete look.dress;delete look.top;delete look.bottom}look[it.slot]=it.id;return `<h3>Mẫu thử: ${it.name}</h3><div class="reward-preview">${ve(look,S.set.bg,"0 0 300 500",["dress","top","bottom"].includes(it.slot)?null:S.customWear)}</div><p>Bé xem công chúa mặc thử rồi hãy quyết định nhé!</p><div class="row">${nut("Nhận món này","nhan()",1)}</div>`})():""}`}
+function chonXemThuong(id){sel=id;chonThuong()}
 function nhan(){const it=ITEMS.find(i=>i.id==sel);if(!S.cho||!it||S.owned.includes(it.id))return;S.owned.push(it.id);S.cho=0;sel=null;S.history.at(-1).item=it.id;luu();phao(120);beep([784,1047,1319]);
  $("#panel").innerHTML=`<h2>Bé đã nhận được món mới!</h2><div style="height:220px">${ve({[it.slot]:it.id},-1,KHUNG[it.slot]).replace("<svg ",'<svg height="220" ')}</div><h3>${it.name} (${it.rare})</h3><div class="row">${nut("Mặc ngay",`mac('${it.id}');man='salon';tab='${it.cat}';veMan()`,1)}${nut("Vào tủ đồ",`tab='${it.cat}';di('tu')`)}</div>`}
 
@@ -413,10 +404,6 @@ const theToc=m=>moRoi(m.id)?theMon(m,`themPNG('${m.id}')`,S.look.hair==m.id?"Đa
 const GIAY=[1,2,3,4,5].map(i=>({id:"giay_0"+i,name:"Giày tiệc "+i,src:`images/giay/giay_0${i}.png`,giay:1}));
 const laGiay=id=>String(id||"").startsWith("giay_");
 const coAnh=i=>i.cat!="dress"||(!!ANH[i.id]&&!THIEU.has(ANH[i.id]));
-function khoMan(){const p=$("#panel");
- p.innerHTML=`<h2>Kho phụ kiện</h2><div class="row">${Object.entries(DECO_NHOM).map(([k,t])=>nut(t,`nhom='${k}';khoMan()`,nhom==k)).join("")}</div>
- <div class="grid">${DECO_PNG.filter(m=>m.group==nhom).map(m=>moRoi(m.id)?theMon(m,`themPNG('${m.id}')`,"Chạm để trang trí"):theMon(m,`moKhoa('${m.id}')`,`🔒 <b>Mở khóa</b>${kho().prog[m.id]?.i?` (${kho().prog[m.id].i}/10)`:""}`)).join("")}</div>
- <div class="row">${nut("Quay lại thiết kế","di('fd')")}</div>`}
 function moKhoa(id){if(moRoi(id))return;const p=kho().prog[id];let de=p?.de.map(V),i=p?.i||0;
  if(!de||de.some(v=>!v)){de=tron(VOWEL_BANK).slice(0,10);i=0}
  if(de.length<10)return thongBao("Chưa đủ vần để kiểm tra.");
@@ -424,7 +411,7 @@ function moKhoa(id){if(moRoi(id))return;const p=kho().prog[id];let de=p?.de.map(
 function luuTien(q){kho().prog[q.deco]={de:q.de.map(v=>v.id),i:q.i};luu()}
 function ghiDung(q){if(q.i<9){kho().prog[q.deco]={de:q.de.map(v=>v.id),i:q.i+1}}else{if(!moRoi(q.deco))kho().unlocked.push(q.deco);delete kho().prog[q.deco]}luu()}
 function xongDeco(id){const m=timMon(id);Q=null;phao(150);beep([523,659,784,1047]);
- $("#panel").innerHTML=`<h2>Chúc mừng! Đúng 10/10</h2><div style="font-size:18px">${anhMon(m)}<h3>Bé đã mở khóa ${m.name}!</h3></div><div class="row">${nut("Trang trí ngay",`themPNG('${id}')`,1)}${nut("Về kho phụ kiện","di('kho')")}</div>`}
+ $("#panel").innerHTML=`<h2>Chúc mừng! Đúng 10/10</h2><div style="font-size:18px">${anhMon(m)}<h3>Bé đã mở khóa ${m.name}!</h3></div><div class="row">${nut("Trang trí ngay",`themPNG('${id}')`,1)}${nut("Về tủ đồ","tab='deco';di('tu')")}</div>`}
 function themPNG(id){const m=timMon(id);if(!m||!moRoi(id))return;if(m.toc){S.look.hair=id;luu();tab="hair";return di("salon")}if(m.giay){S.look.shoes=id;luu();tab="shoes";return di("salon")}di("fd");m.svg?fdAddDeco(m.svg):fdAddDeco("png",{id,src:m.src})}
 function fdSua(ds,dr){const x=FD.decorations[fdSel];if(!x)return thongBao("Bé chạm vào họa tiết trước nhé!");
  x.scale=Math.max(.25,Math.min(3,(x.scale||1)*ds));x.rotation=((x.rotation||0)+dr)%360;renderFashionDesigner()}
@@ -567,7 +554,7 @@ function renderFashionDesigner(){
    <div class="fd-label">② Chọn bộ phận cần phối màu</div><div class="fd-options">${parts}</div>
    <div class="fd-label">③ Bảng màu</div><div class="fd-colors">${colors}</div>
    <div class="fd-label">④ Trang trí</div><div class="fd-options">${decos}</div>
-   <div class="fd-options">${nut("Xóa họa tiết đang chọn","fdDeleteSel()")}${nut("Bỏ hết các họa tiết","fdHoiXoa()")}</div><div class="fd-options">${nut("To hơn","fdSua(1.15,0)")}${nut("Nhỏ hơn","fdSua(.87,0)")}${nut("Xoay trái","fdSua(1,-15)")}${nut("Xoay phải","fdSua(1,15)")}${nut("🎁 Kho phụ kiện","di('kho')",1)}</div>
+   <div class="fd-options">${nut("Xóa họa tiết đang chọn","fdDeleteSel()")}${nut("Bỏ hết các họa tiết","fdHoiXoa()")}</div><div class="fd-options">${nut("To hơn","fdSua(1.15,0)")}${nut("Nhỏ hơn","fdSua(.87,0)")}${nut("Xoay trái","fdSua(1,-15)")}${nut("Xoay phải","fdSua(1,15)")}</div>
    <p class="fd-note">Bé có thể thêm nhiều hình trang trí. Màu sẽ áp dụng cho bộ phận đang chọn.</p>
   </div>
   <div class="fd-box"><div class="fd-label">Bản xem trước</div><div class="fd-preview">${fdPreview(FD)}</div>
@@ -590,28 +577,25 @@ function renderFashionDesigner(){
   const inside=(q,r)=>[[0,0],[r,0],[-r,0],[0,r],[0,-r]].every(([dx,dy])=>{const pt=preview.createSVGPoint();pt.x=(q.x+dx)*3;pt.y=(q.y+dy)*3;return[...preview.querySelectorAll("[data-zone]")].some(z=>z.isPointInFill(pt))});
   let moving=-1;mark();
   preview.addEventListener("pointerdown",e=>{const el=e.target.closest("[data-dec]");fdSel=el?+el.getAttribute("data-dec"):-1;moving=fdSel;mark();if(el){preview.setPointerCapture(e.pointerId);e.preventDefault()}});
-  preview.addEventListener("pointermove",e=>{const item=FD.decorations[moving];if(!item)return;let q=point(e);
+  preview.addEventListener("pointermove",e=>{const item=FD.decorations[moving];if(!item)return;e.preventDefault();let q=point(e);
    if(!hand){const pt=preview.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;q=pt.matrixTransform(els()[moving].parentNode.getScreenCTM().inverse())}
    if(hand){if(!inside(q,8*item.scale))return}else q={x:Math.max(65,Math.min(235,q.x)),y:Math.max(80,Math.min(440,q.y))};
    item.x=q.x;item.y=q.y;els()[moving].setAttribute("transform",fdTf(item,els()[moving].getAttribute("data-bu")||""))});
   preview.addEventListener("pointerup",()=>{moving=-1});
   preview.addEventListener("pointercancel",()=>{moving=-1});
+  preview.addEventListener("lostpointercapture",()=>{moving=-1});
  }
 }
 
-/* ===== sắp xếp lại cho điện thoại dọc ===== */
+/* ===== Bố cục điện thoại: bản xem trước nằm ngay trong bảng thiết kế ===== */
 const dt=matchMedia("(max-width:700px) and (orientation:portrait)");let theTK="phom";
-function gon(){const p=$("#panel"),st=$("#stage");
+function gon(){const p=$("#panel");p.querySelector(".fd-tabs")?.remove();
  document.body.classList.toggle("thi",dt.matches&&!!p.querySelector(".bub"));
- st.classList.remove("tk");st.querySelector(":scope>.fd-preview")?.remove();
  const lay=p.querySelector(".fd-layout");if(!dt.matches||!lay)return;
  const [a,b]=lay.children;let t="phom";
  [...a.children].forEach(e=>{if(e.matches(".fd-label"))t=e.textContent[0]=="①"?"phom":e.textContent[0]=="④"?"tri":"mau";e.dataset.t=t});
- const xem=b.querySelector(".fd-preview");
- b.dataset.t="luu";if(lay.nextElementSibling)lay.nextElementSibling.dataset.t="luu";
- const svg=xem.querySelector("svg");if(theTK!="tri")svg.setAttribute("viewBox","0 35 300 450");
- st.classList.add("tk");st.appendChild(xem);
- a.querySelectorAll('[data-t="tri"] button').forEach(n=>n.innerHTML=n.innerHTML.replace("Mở khóa",""));
+ if(lay.nextElementSibling)lay.nextElementSibling.dataset.t="luu";
+ const xem=b.querySelector(".fd-preview");if(xem)p.insertBefore(xem,lay);
  const bar=document.createElement("div");bar.className="fd-tabs";
  bar.innerHTML=[["phom","Phom váy"],["mau","Màu"],["tri","Trang trí"],["luu","Lưu"]].map(([k,v])=>nut(v,`theTK='${k}';renderFashionDesigner()`,theTK==k)).join("");
  p.prepend(bar);p.querySelectorAll(`[data-t="${theTK}"]`).forEach(e=>e.classList.add("hien"))}
