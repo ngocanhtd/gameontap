@@ -35,20 +35,20 @@ main{flex:1;display:flex;gap:12px;padding:0 16px 12px;min-height:0}
 .fd-colors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:8px 0 12px}
 .fd-color{width:100%;aspect-ratio:1;border:3px solid #fff;border-radius:50%;padding:0;box-shadow:0 1px 4px #9a6b8955}
 .fd-color.on{outline:3px solid #bd5b98}
-.fd-preview{display:flex;align-items:center;justify-content:center;min-height:180px;background:linear-gradient(#fff7fb,#f6efff);border-radius:14px;overflow:hidden}
-.fd-preview svg{height:190px;width:auto;max-width:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fd-preview{display:flex;align-items:center;justify-content:center;min-height:310px;background:linear-gradient(#fff7fb,#f6efff);border-radius:14px;overflow:visible}
+.fd-preview svg{height:300px;width:auto;max-width:100%;max-height:none;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .fd-preview{touch-action:none;overscroll-behavior:contain}
-.fd-preview svg.hand{height:320px!important}
+.fd-preview svg.hand{height:300px!important}
 .fd-note{font-size:12px;color:#92748a;line-height:1.45}
 .fd-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:12px}
 .fd-actions button{font-size:14px}
 .fd-collection{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin-top:10px}
-.reward-preview{height:280px;max-width:220px;margin:8px auto;background:linear-gradient(#fff7fb,#f6efff);border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}.reward-preview svg{height:260px;max-width:100%}
+.reward-tryon{margin:10px auto;padding:10px;border:2px solid #f2b8d8;border-radius:18px;background:#fff8fc;max-width:420px}.reward-tryon h3{margin:4px}.reward-preview{height:280px;max-width:220px;margin:8px auto;background:linear-gradient(#fff7fb,#f6efff);border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}.reward-preview svg{height:260px;width:auto;max-width:100%}
 .fd-card{background:#fff;border:2px solid #f4d5e6;border-radius:14px;padding:7px;text-align:center}
 .fd-card svg{height:105px;max-width:100%}
 .fd-card b{display:block;font-size:12px}
 .fd-card button{font-size:12px;padding:5px 8px;margin:3px 1px}
-@media(max-width:700px){body{height:auto;min-height:100vh;overflow:auto}#panel{min-height:80vh}.fd-layout{grid-template-columns:1fr}.fd-preview svg{height:170px}}
+@media(max-width:700px){body{height:auto;min-height:100vh;overflow:auto}#panel{min-height:80vh}.fd-layout{grid-template-columns:1fr}.fd-preview{min-height:310px}.fd-preview svg{height:300px;max-width:100%}}
 
 /* ===== ĐIỆN THOẠI DỌC: gọn trong một màn hình ===== */
 .fd-tabs{display:none}
@@ -67,6 +67,7 @@ button,select{font-size:14px;padding:6px 10px}
 .row>*,.fd-options>*{flex:none}
 .grid>*,.fd-collection>*{flex:0 0 96px}.it{font-size:12px}.it svg{height:64px}
 .fd-title,.fd-sub,.fd-note,.fd-label{display:none}
+.fd-preview{min-height:310px!important;overflow:visible!important}.fd-preview svg,.fd-preview svg.hand{height:300px!important;width:auto!important;max-width:100%!important}
 .fd-layout{display:block}.fd-box{border:0;padding:2px;background:none}
 .fd-tabs{display:flex;gap:4px;margin-bottom:6px}.fd-tabs button{flex:1;padding:5px 2px}
 #panel.fd [data-t]:not(.hien){display:none!important}
@@ -143,7 +144,7 @@ function vay(s,c){
  xoe:P("M130 236L68 362Q150 398 232 362L170 236Z",c,vien),ngan:P("M130 236L100 320Q150 334 200 320L170 236Z",c),
  tang:[[300,370,86],[268,328,66],[236,285,48]].map(([y,z,w])=>P(`M135 ${y}H165L${150+w} ${z}Q150 ${z+22} ${150-w} ${z}Z`,c,vien)).join("")};
  return d[s]+than+P("M129 232H171V244H129Z","#fff9")}
-function giay(s,c){return(ANH.base?[125,175]:[133,167]).map(x=>s=="got"?P(`M${x-13} 452Q${x} 444 ${x+13} 452L${x+9} 470H${x-6}Z`,c)+P(`M${x+6} 466h5v18h-5z`,c):E(x,464,15,10,c)+(s=="bupbe"?P(`M${x-11} 455h22v4h-22z`,c):sao(x,460,7,"#fff"))).join("")}
+function giay(s,c){return(ANH.base?[125,175]:[133,167]).map(x=>s=="got"?P(`M${x-13} 464Q${x} 456 ${x+13} 464L${x+9} 482H${x-6}Z`,c)+P(`M${x+6} 478h5v18h-5z`,c):E(x,476,15,10,c)+(s=="bupbe"?P(`M${x-11} 467h22v4h-22z`,c):sao(x,472,7,"#fff"))).join("")}
 const MD="matrix(1.4 0 0 .614 -60 135)"; // biến đổi áo/quần/váy cho vừa base
 const ao=(s,c)=>{const L=(a,b,x,y,w,k=c)=>P(`M${a} ${b}L${x} ${y}`,"none",`stroke="${k}" stroke-width="${w}" stroke-linecap="round"`),b=P("M126 170Q150 182 174 170L172 232H128Z",c);
  return s=="thun"?b+L(126,178,111,205,16)+L(174,178,189,205,16):s=="haiday"?P("M128 192Q150 200 172 192L171 232H129Z",c)+L(133,192,136,172,5)+L(167,192,164,172,5):s=="phong"?b+E(113,186,13,11,c)+E(187,186,13,11,c):b+L(126,178,102,248,15)+L(174,178,198,248,15)+L(150,172,150,232,3,"#fff")};
@@ -159,13 +160,13 @@ function ve(L,bg=-1,box="0 0 300 500",custom=null){if(ANH.base)box="0 0 300 500"
  h+=lop("wings",c=>G("translate(0 30)",[-1,1].map(k=>`<g transform="translate(150 200) scale(${k} 1)">`+P("M10 0Q120-120 135-30Q140 30 20 30Z",c,'opacity=".85" stroke="#fff" stroke-width="5"')+P("M15 40Q130 40 100 125Q60 140 15 55Z","#ffc4ea",'opacity=".85" stroke="#fff" stroke-width="4"')+"</g>").join("")));
  if(!ANH.base)h+=lop("hair",c=>tocSau(kieu,c))||tocSau(kieu,toc);
  h+=ANH.base?`<image href="${laToc(L.hair)&&coTroc&&!THIEU.has(timMon(L.hair)?.src)?DAU_TROC:ANH.base}" width="300" height="500"/>`:P("M136 235h15L142 462h-15ZM149 235h15l9 227h-15Z",DA)+P("M140 145h20v35h-20z",DA)+P("M126 172h48l-5 68h-38z",DA);
- h+=lop("shoes",(c,s)=>giay(s,c))||(ANH.base?"":[133,167].map(x=>E(x,464,13,8,"#f4bfa8")).join(""));
  h+=dr?lop("dress",(c,s)=>G("matrix(1.4 0 0 .614 -60 135)",vay(s,c))):ANH.base?"":P("M126 172Q150 188 174 172L172 246Q150 254 128 246Z","#fff");
  h+=lop("bottom",(c,s)=>G(MD,quan(s,c)));
+ h+=lop("shoes",(c,s)=>G("translate(0 12)",giay(s,c)))||(ANH.base?"":[133,167].map(x=>E(x,476,13,8,"#f4bfa8")).join(""));
  if(!ANH.base)h+=P("M126 180Q105 215 95 270M174 180Q195 215 205 270","none",`stroke="${DA}" stroke-width="13" stroke-linecap="round"`)+[126,174].map(x=>E(x,182,13,12,dr?dr.c:it("top")?it("top").c:DA)).join("");
  h+=lop("top",(c,s)=>G(MD,ao(s,c)));
   if(custom)h+=renderCustomSVG(custom);
- if(laGiay(L.shoes)&&!THIEU.has(timMon(L.shoes)?.src))h+=`<image href="${timMon(L.shoes).src}" width="300" height="500"/>`;
+ if(laGiay(L.shoes)&&!THIEU.has(timMon(L.shoes)?.src))h+=`<image href="${timMon(L.shoes).src}" width="300" height="500" transform="translate(0 12)"/>`;
  if(laToc(L.hair)&&!THIEU.has(timMon(L.hair)?.src))h+=`<image href="${timMon(L.hair).src}" width="300" height="500"/>`;
  h+=lop("necklace",c=>G("translate(0 50)",P("M138 165Q150 190 162 165","none",`stroke="${c}" stroke-width="4"`)+sao(150,181,8,c)));
  if(!ANH.base){h+=E(150,108,54,56,DA);
@@ -205,16 +206,15 @@ const $=s=>document.querySelector(s);let man="salon",tab="hair",sub="",Q=null;
 const nut=(t,f,on)=>`<button class="${on?"on":""}" onclick="${f}">${t}</button>`;
 function thongBao(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#5b2a6e;color:#fff;padding:12px 22px;border-radius:20px;z-index:10";document.body.append(d);setTimeout(()=>d.remove(),2800)}
 function phao(n=60){for(let i=0;i<n;i++){const d=document.createElement("i");d.className="fx";d.style.cssText=`left:${20+Math.random()*60}%;top:${20+Math.random()*40}%;background:hsl(${Math.random()*360},95%,65%);--x:${Math.random()*400-200}px;--y:${Math.random()*400-100}px`;document.body.append(d);setTimeout(()=>d.remove(),1700)}}
-function congChua(){} // Đã bỏ khu vực sân khấu; mẫu được hiển thị trong khung xem trước khi cần.
 function di(m){man=m;Q=null;lan++;cur&&cur.pause();veMan()}
 function veMan(){
  $("#nav").innerHTML=[["salon","Làm đẹp"],["fd","Thiết kế"],["thu","Thử thách"],["tu","Tủ đồ"],["ph","Người lớn"]].map(([k,t])=>nut(t,`di('${k}')`,man==k)).join(" ");
- congChua();const p=$("#panel");p.style.animation="none";p.offsetWidth;p.style.animation="";
+ const p=$("#panel");p.style.animation="none";p.offsetWidth;p.style.animation="";
  if(man!="fd")p.classList.remove("fd");
  if(man=="salon"||man=="tu"){
-  const tu=man=="tu";if(!tu&&tab=="deco")tab="hair";const ds=ITEMS.filter(i=>i.cat==tab&&tab!="shoes"&&coAnh(i)&&(!tu||S.owned.includes(i.id))),pk=kho().unlocked.map(timMon).filter(Boolean),kh='<svg class="kh" viewBox="0 0 36 40"><path d="M9 18V11a9 9 0 0118 0v7" fill="none" stroke="#5b2a6e" stroke-width="5"/><rect x="3" y="18" width="30" height="20" rx="5" fill="#f0b414"/></svg>';
-  p.innerHTML=`<h2>${man=="tu"?`Tủ đồ: ${S.owned.filter(id=>ITEMS.some(i=>i.id==id&&DANH_MUC[i.cat]&&i.cat!="shoes"&&coAnh(i))).length+pk.length} món của bé`:"Chọn đồ làm đẹp"}</h2><div class="row">${Object.entries(DANH_MUC).map(([k,t])=>nut(t,`tab='${k}';sub='';veMan()`,tab==k)).join("")}${tu?nut("Phụ kiện trang trí","tab='deco';veMan()",tab=="deco"):""}</div>
-  ${(tab=="shoes"&&GIAY.every(m=>THIEU.has(m.src)))?"<p>Chưa tìm thấy ảnh images/giay/giay_01.png … giay_05.png</p>":""}${tab=="shoes"||ds.length||(tab=="deco"&&pk.length)||(tab=="hair"&&(!tu||pk.some(m=>m.toc)))||(tab=="shoes"&&(!tu||pk.some(m=>m.giay)))?"":"<p>Chưa có món nào trong mục này.</p>"}<div class="grid">${tab=="hair"?TOC.filter(m=>!tu||moRoi(m.id)).map(theToc).join(""):""}${tab=="shoes"?GIAY.filter(m=>!THIEU.has(m.src)&&(!tu||moRoi(m.id))).map(theToc).join(""):""}${tab=="deco"?pk.filter(m=>!m.toc&&!m.giay).map(m=>theMon(m,`themPNG('${m.id}')`,"Chạm để trang trí")).join(""):""}${ds.map(i=>{const co=S.owned.includes(i.id);return`<button class="it ${co?"":"lock"} ${S.look[i.slot]==i.id?"on":""}" onclick="mac('${i.id}')">${ve({[i.slot]:i.id},-1,KHUNG[i.slot])}${co?"":kh}<br>${i.name}<br><small>${i.rare}</small></button>`}).join("")}</div>
+  const tu=man=="tu";if(tab=="deco")tab="hair";const ds=ITEMS.filter(i=>i.cat==tab&&tab!="shoes"&&coAnh(i)&&(!tu||S.owned.includes(i.id))),kh='<svg class="kh" viewBox="0 0 36 40"><path d="M9 18V11a9 9 0 0118 0v7" fill="none" stroke="#5b2a6e" stroke-width="5"/><rect x="3" y="18" width="30" height="20" rx="5" fill="#f0b414"/></svg>';
+  p.innerHTML=`<h2>${man=="tu"?`Tủ đồ: ${S.owned.filter(id=>ITEMS.some(i=>i.id==id&&DANH_MUC[i.cat]&&i.cat!="shoes"&&coAnh(i))).length} món của bé`:"Chọn đồ làm đẹp"}</h2><div class="row">${Object.entries(DANH_MUC).map(([k,t])=>nut(t,`tab='${k}';sub='';veMan()`,tab==k)).join("")}</div>
+  ${(tab=="shoes"&&GIAY.every(m=>THIEU.has(m.src)))?"<p>Chưa tìm thấy ảnh images/giay/giay_01.png … giay_05.png</p>":""}${tab=="shoes"||ds.length?"":"<p>Chưa có món nào trong mục này.</p>"}<div class="grid">${tab=="hair"?TOC.filter(m=>!tu||moRoi(m.id)).map(theToc).join(""):""}${tab=="shoes"?GIAY.filter(m=>!THIEU.has(m.src)&&(!tu||moRoi(m.id))).map(theToc).join(""):""}${ds.map(i=>{const co=S.owned.includes(i.id);return`<button class="it ${co?"":"lock"} ${S.look[i.slot]==i.id?"on":""}" onclick="mac('${i.id}')">${ve({[i.slot]:i.id},-1,KHUNG[i.slot])}${co?"":kh}<br>${i.name}<br><small>${i.rare}</small></button>`}).join("")}</div>
   <div class="row">${nut("Tháo món đang mặc","thao()")}${nut("Về ban đầu","S.look={};luu();veMan()")}${nut("Lưu diện mạo","luuDep()")}${S.saved?nut("Mặc bộ đã lưu","S.look={...S.saved};S.customWear=S.savedCustom||null;luu();veMan()"):""}</div>`}
  else if(man=="fd")renderFashionDesigner();
  else if(man=="thu"&&S.cho)chonThuong();
@@ -238,7 +238,7 @@ function cauMoi(){const a=Q.de[Q.i];const md=S.set.mode;if(Q.deco)S.set.mode=3;Q
  Q.wrongs=Q.wrongs||0;
  $("#panel").innerHTML=`<div class="bar"><i style="width:${Q.i*10}%"></i></div><p>Câu ${Q.i+1}/10. Số câu đúng: ${Q.i}</p>${tho("Bé nghe thấy vần nào?")}
  <button class="on" style="width:120px;height:120px;border-radius:50%" onclick="nghe()" aria-label="Nghe lại"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="#fff"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14" fill="none" stroke="#fff" stroke-width="2"/></svg></button>
- <div id="loi"></div><div class="row">${Q.chon.map((v,k)=>`<button class="bub" disabled onclick="traLoi(${k},this)">${v.rhyme}</button>`).join("")}</div>${nut("Dừng lại",Q.deco?(laToc(Q.deco)||laGiay(Q.deco)?"di('salon')":Q.deco.startsWith("svg_")?"di('fd')":"tab='deco';di('tu')"):"di('thu')")}`;
+ <div id="loi"></div><div class="row">${Q.chon.map((v,k)=>`<button class="bub" disabled onclick="traLoi(${k},this)">${v.rhyme}</button>`).join("")}</div>${nut("Dừng lại",Q.deco?(laToc(Q.deco)||laGiay(Q.deco)?"di('salon')":Q.deco.startsWith("svg_")?"di('fd')":"di('salon')"):"di('thu')")}`;
  nghe()}
 async function nghe(){const q=Q;if(!q||q.khoa)return;const a=q.de[q.i],r=await phat(a);if(q!=Q||r===null||q.de[q.i]!=a)return;
  if(r){q.nghe=true;$("#loi").innerHTML="";document.querySelectorAll(".bub:not(.sai)").forEach(b=>b.disabled=false)}
@@ -255,10 +255,19 @@ function thuong(){const q=Q;Q=null;S.history.push({date:new Date().toLocaleStrin
  if(ITEMS.every(i=>!DANH_MUC[i.cat]||i.cat=="shoes"||!coAnh(i)||S.owned.includes(i.id))){$("#panel").innerHTML=`<h2>Chúc mừng! Đúng 10/10 câu</h2><h3>Bé đã sưu tập đủ tất cả món đồ!</h3>${nut("Vào tủ đồ","di('tu')")}`;return}
  S.cho=1;luu();tc=null;sel=null;chonThuong()}
 /* Bé tự chọn 1 món trong các món chưa có. Trạng thái S.cho được lưu nên tải lại trang vẫn còn quà để chọn */
-function chonThuong(){const con=ITEMS.filter(i=>i.cat!="shoes"&&coAnh(i)&&!S.owned.includes(i.id)),cats=Object.keys(DANH_MUC).filter(k=>con.some(i=>i.cat==k));if(!cats.includes(tc))tc=cats[0];
- $("#panel").innerHTML=`<h2>Chúc mừng bé! Đúng 10/10 câu</h2>${RUONG}<h3>Bé chọn 1 món quà nhé!</h3><div class="row">${cats.map(k=>nut(DANH_MUC[k],`tc='${k}';sel=null;chonThuong()`,tc==k)).join("")}</div>
- <div class="grid">${con.filter(i=>i.cat==tc).map(i=>`<button class="it ${sel==i.id?"on":""}" onclick="chonXemThuong('${i.id}')">${ve({[i.slot]:i.id},-1,KHUNG[i.slot])}<br>${i.name}<br><small>${i.rare}</small></button>`).join("")}</div>
- ${sel?(()=>{const it=ITEMS.find(i=>i.id==sel),look={...S.look};if(["dress","top","bottom"].includes(it.slot)){delete look.dress;delete look.top;delete look.bottom}look[it.slot]=it.id;return `<h3>Mẫu thử: ${it.name}</h3><div class="reward-preview">${ve(look,S.set.bg,"0 0 300 500",["dress","top","bottom"].includes(it.slot)?null:S.customWear)}</div><p>Bé xem công chúa mặc thử rồi hãy quyết định nhé!</p><div class="row">${nut("Nhận món này","nhan()",1)}</div>`})():""}`}
+function chonThuong(){
+ const con=ITEMS.filter(i=>i.cat!="shoes"&&coAnh(i)&&!S.owned.includes(i.id)),cats=Object.keys(DANH_MUC).filter(k=>con.some(i=>i.cat==k));
+ if(!cats.includes(tc))tc=cats[0];
+ const it=sel?ITEMS.find(i=>i.id===sel):null;
+ let tryOn="";
+ if(it){
+  const look={...S.look};
+  if(["dress","top","bottom"].includes(it.slot)){delete look.dress;delete look.top;delete look.bottom;}
+  look[it.slot]=it.id;
+  tryOn=`<section class="reward-tryon"><h3>Công chúa mặc thử: ${it.name}</h3><div class="reward-preview">${ve(look,S.set.bg,"0 0 300 500",["dress","top","bottom"].includes(it.slot)?null:S.customWear)}</div><p>Bé xem công chúa mặc thử rồi hãy quyết định nhé!</p><div class="row">${nut("Nhận món này","nhan()",1)}</div></section>`;
+ }
+ $("#panel").innerHTML=`<h2>Chúc mừng bé! Đúng 10/10 câu</h2>${RUONG}<h3>Bé chọn 1 món quà nhé!</h3><div class="row">${cats.map(k=>nut(DANH_MUC[k],`tc='${k}';sel=null;chonThuong()`,tc==k)).join("")}</div>${tryOn}<div class="grid">${con.filter(i=>i.cat==tc).map(i=>`<button class="it ${sel==i.id?"on":""}" onclick="chonXemThuong('${i.id}')">${ve({[i.slot]:i.id},-1,KHUNG[i.slot])}<br>${i.name}<br><small>${i.rare}</small></button>`).join("")}</div>`;
+}
 function chonXemThuong(id){sel=id;chonThuong()}
 function nhan(){const it=ITEMS.find(i=>i.id==sel);if(!S.cho||!it||S.owned.includes(it.id))return;S.owned.push(it.id);S.cho=0;sel=null;S.history.at(-1).item=it.id;luu();phao(120);beep([784,1047,1319]);
  $("#panel").innerHTML=`<h2>Bé đã nhận được món mới!</h2><div style="height:220px">${ve({[it.slot]:it.id},-1,KHUNG[it.slot]).replace("<svg ",'<svg height="220" ')}</div><h3>${it.name} (${it.rare})</h3><div class="row">${nut("Mặc ngay",`mac('${it.id}');man='salon';tab='${it.cat}';veMan()`,1)}${nut("Vào tủ đồ",`tab='${it.cat}';di('tu')`)}</div>`}
@@ -411,7 +420,7 @@ function moKhoa(id){if(moRoi(id))return;const p=kho().prog[id];let de=p?.de.map(
 function luuTien(q){kho().prog[q.deco]={de:q.de.map(v=>v.id),i:q.i};luu()}
 function ghiDung(q){if(q.i<9){kho().prog[q.deco]={de:q.de.map(v=>v.id),i:q.i+1}}else{if(!moRoi(q.deco))kho().unlocked.push(q.deco);delete kho().prog[q.deco]}luu()}
 function xongDeco(id){const m=timMon(id);Q=null;phao(150);beep([523,659,784,1047]);
- $("#panel").innerHTML=`<h2>Chúc mừng! Đúng 10/10</h2><div style="font-size:18px">${anhMon(m)}<h3>Bé đã mở khóa ${m.name}!</h3></div><div class="row">${nut("Trang trí ngay",`themPNG('${id}')`,1)}${nut("Về tủ đồ","tab='deco';di('tu')")}</div>`}
+ $("#panel").innerHTML=`<h2>Chúc mừng! Đúng 10/10</h2><div style="font-size:18px">${anhMon(m)}<h3>Bé đã mở khóa ${m.name}!</h3></div><div class="row">${nut("Trang trí ngay",`themPNG('${id}')`,1)}${nut("Về tủ đồ","di('salon')")}</div>`}
 function themPNG(id){const m=timMon(id);if(!m||!moRoi(id))return;if(m.toc){S.look.hair=id;luu();tab="hair";return di("salon")}if(m.giay){S.look.shoes=id;luu();tab="shoes";return di("salon")}di("fd");m.svg?fdAddDeco(m.svg):fdAddDeco("png",{id,src:m.src})}
 function fdSua(ds,dr){const x=FD.decorations[fdSel];if(!x)return thongBao("Bé chạm vào họa tiết trước nhé!");
  x.scale=Math.max(.25,Math.min(3,(x.scale||1)*ds));x.rotation=((x.rotation||0)+dr)%360;renderFashionDesigner()}
@@ -569,7 +578,9 @@ function renderFashionDesigner(){
  const preview=p.querySelector(".fd-preview svg");
  if(preview){
   const hand=fdIsHand();
-  if(hand){preview.setAttribute("viewBox",FD.template==="handdrawn"?"60 200 180 190":(FD.template==="glitter"?"35 200 230 285":"45 200 210 250"));preview.classList.add("hand")}
+  // Luôn giữ toàn bộ nhân vật trong khung xem trước, không crop phần đầu/chân.
+  preview.setAttribute("viewBox","0 0 300 500");
+  preview.classList.remove("hand");
   const els=()=>preview.querySelectorAll("[data-dec]");
   const mark=()=>els().forEach((el,i)=>{el.style.filter=i===fdSel?"drop-shadow(0 0 3px #ffb300)":"";el.style.cursor="grab"});
   const point=e=>{const pt=preview.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(preview.getScreenCTM().inverse())};
@@ -602,7 +613,7 @@ function gon(){const p=$("#panel");p.querySelector(".fd-tabs")?.remove();
 new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.className!="fd-tabs")))gon()}).observe($("#panel"),{childList:true});
 dt.addEventListener("change",()=>{if(!Q)veMan()});
 if(S.cho)man="thu";
-S.deco={unlocked:[],prog:{}};delete S.look.shoes;if(laToc(S.look.hair))delete S.look.hair;luu();
+delete S.look.shoes;if(laToc(S.look.hair))delete S.look.hair;luu();
 veMan();
 Promise.all([...DECO_PNG,...TOC,...GIAY,...ITEMS.filter(i=>i.cat=="dress"&&ANH[i.id]).map(i=>({src:ANH[i.id]}))].map(m=>new Promise(ok=>{const a=new Image;a.onload=ok;a.onerror=()=>{THIEU.add(m.src);ok()};a.src=m.src}))).then(()=>{if(!Q)veMan()});
 </script></body></html>
